@@ -1,0 +1,92 @@
+{
+  "generator": "gan_r20",
+  "ratio": "20",
+  "config": "config_ratio.yaml",
+  "thresholds": {
+    "n_synthetic": 500,
+    "sample_seed": 2026,
+    "a_good_frac_tb": 0.7,
+    "a_bad_frac_tb": 0.5,
+    "tstr_model": "resnet50",
+    "tstr_seeds": [
+      42,
+      43,
+      44
+    ],
+    "b_good_rel_recall": 0.8,
+    "b_bad_rel_recall": 0.5,
+    "c_strong_acc": 0.9,
+    "a_min_real_tb_recall": 0.8
+  },
+  "a": {
+    "n_runs": 10,
+    "n_runs_valid": 10,
+    "n_synthetic": 500,
+    "synthetic_frac_pred": {
+      "Normal": 0.0066,
+      "Abnormal_nonTB": 0.0036000000000000003,
+      "Abnormal_TB": 0.9898
+    },
+    "synthetic_mean_prob_tb": 0.9843995213508606,
+    "real_val_tb_frac_pred_tb": 0.9873015873015873,
+    "real_val_frac_pred_tb_by_class": {
+      "Normal": 0.0002631578947368421,
+      "Abnormal_nonTB": 0.0002631578947368421,
+      "Abnormal_TB": 0.9873015873015873
+    },
+    "frac_images_pred_tb_by_majority_of_runs": 0.998,
+    "status": "BAIK",
+    "judge_ratio": "orig"
+  },
+  "c": {
+    "n_per_group": 133,
+    "max_cv_acc": 0.9473684210526315,
+    "per_features": [
+      {
+        "features": "citra 32x32",
+        "model": "gboost",
+        "n_per_group": 133,
+        "cv_acc": 0.9473684210526315,
+        "cv_auc": 0.9897111199050257
+      },
+      {
+        "features": "tepi citra saja (tengah ditutup)",
+        "model": "gboost",
+        "n_per_group": 133,
+        "cv_acc": 0.9323308270676691,
+        "cv_auc": 0.9806094182825484
+      },
+      {
+        "features": "citra 16x16",
+        "model": "gboost",
+        "n_per_group": 133,
+        "cv_acc": 0.8984962406015038,
+        "cv_auc": 0.9711685228107864
+      },
+      {
+        "features": "statistik intensitas global",
+        "model": "gboost",
+        "n_per_group": 133,
+        "cv_acc": 0.8947368421052632,
+        "cv_auc": 0.9621798858047373
+      }
+    ],
+    "status": "KUAT"
+  },
+  "b": {
+    "model": "resnet50",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "n_synthetic_tb_train": 133,
+    "tstr_tb_recall_mean": 0.14814814814814814,
+    "real_tb_recall_mean": 0.9074074074074074,
+    "tstr_tb_auc_mean": 0.8504777568922307,
+    "real_tb_auc_mean": 0.9992115705931495,
+    "relative_tb_recall": 0.16326530612244897,
+    "status": "BURUK"
+  },
+  "decision": "TIDAK KONKLUSIF: (a) dan (b) tidak sejalan / di zona meragukan. Perlu didiskusikan sebelum run GAN."
+}

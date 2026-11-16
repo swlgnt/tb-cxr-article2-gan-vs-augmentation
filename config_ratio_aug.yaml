@@ -1,0 +1,29 @@
+# =============================================================================
+#  DESAIN RASIO - KONTROL AUGMENTASI (artikel 2, ditambahkan 11 Nov 2026 SETELAH hasil validasi eksternal)
+#
+#  Pertanyaan: bila augmentasi standar sudah dipakai, apakah citra GAN masih menambah sesuatu?
+#  Latar: pada data RSUD Haji, klasik (satu-satunya strategi yang membawa augmentasi) unggul jauh atas GAN.
+#  Klasik = penyeimbangan + augmentasi, sehingga keduanya perlu dipisahkan.
+#
+#  Dua strategi BARU (4 rasio x 2 model x 5 seed = 80 run), ditulis ke work_ratio/ yang sama:
+#    classic_aug     : augmentasi on-the-fly pada SEMUA citra latih, TANPA penyeimbangan (definisi config.yaml)
+#    gan_gap100_aug  : = gan_gap100 (citra GAN sebesar 100% gap) + augmentasi on-the-fly yang sama
+#  Augmentasi = bagian `augmentation` config.yaml (tidak diubah), sama dengan salinan classic_gapXX.
+#
+#  PAKAI FILE INI HANYA UNTUK:  03_run_experiments.py --strategies classic_aug,gan_gap100_aug
+#                               07c_aug_control.py
+#  JANGAN untuk 04b / 05b / 06b / 07b / 11: analisis utama tetap memakai config_ratio.yaml (7 strategi).
+#  config_ratio.yaml dan kode lain tidak diubah.
+# =============================================================================
+_base_: config_ratio.yaml
+
+strategies:
+  classic_aug:    {augment: true, balance: none, loss: ce}
+  gan_gap100_aug: {augment: true, balance: none, loss: ce, extra: gan, dose: 1.00,
+                   synthetic_csv: "synthetic/gan_r{ratio}/synthetic.csv"}
+
+experiment:
+  # 7 strategi lama + 2 baru: 03_run_experiments.py melewati run yang sudah selesai (280 run lama),
+  # dan tabel komposisi data latih tetap memuat semua strategi.
+  strategies: [baseline, weighted_ce, focal, classic_gap50, classic_gap100, gan_gap50, gan_gap100,
+               classic_aug, gan_gap100_aug]

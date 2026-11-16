@@ -1,0 +1,118 @@
+MEKANISME DOMAIN SHIFT TBX11K -> RSUD Haji (artikel 2, analisis pendukung)
+TBX11K: latih 5761, val 823, test 1646 | RS: 2925 citra
+Ciri = fungsi _features dari 08_leakage_diagnostics.py (sama dengan uji shortcut artikel 1).
+
+==============================================================================
+A. INTENSITAS (median [IQR], skala 0–1; hitam < 0,04, putih > 0,96; tepi = pita 10%)
+==============================================================================
+                       n                 mean           frac_black           frac_white          border_mean
+TBX11K | Normal     2660  0.485 [0.428–0.532]  0.117 [0.084–0.153]  0.000 [0.000–0.000]  0.354 [0.296–0.417]
+TBX11K | Non-TB     2660  0.594 [0.544–0.628]  0.046 [0.022–0.070]  0.000 [0.000–0.000]  0.495 [0.423–0.563]
+TBX11K | TB          441  0.521 [0.486–0.553]  0.095 [0.062–0.137]  0.000 [0.000–0.002]  0.404 [0.341–0.474]
+RSUD Haji | Normal  1156  0.574 [0.536–0.608]  0.012 [0.000–0.032]  0.001 [0.000–0.020]  0.565 [0.509–0.614]
+RSUD Haji | Non-TB  1189  0.565 [0.522–0.601]  0.022 [0.004–0.048]  0.001 [0.000–0.023]  0.525 [0.457–0.582]
+RSUD Haji | TB       580  0.544 [0.507–0.579]  0.017 [0.000–0.049]  0.000 [0.000–0.002]  0.507 [0.446–0.567]
+
+==============================================================================
+B. TRANSFER SHORTCUT: model sederhana dilatih di TBX11K, diuji di TBX11K & RS
+==============================================================================
+Tebakan kelas terbanyak: TBX11K test 0.462, RS 0.406; macro-F1 acak 3 kelas ≈ 0,33
+
+[statistik intensitas global | gboost] TBX11K test: akurasi 0.974, macro-F1 0.946, TB recall 0.817
+  matriks kebingungan (baris = label, kolom = prediksi; Normal, Non-TB, TB):
+       749     10      1
+         4    751      5
+         9     14    103
+
+[statistik intensitas global | gboost] RS all: akurasi 0.348, macro-F1 0.311, TB recall 0.160
+  matriks kebingungan (baris = label, kolom = prediksi; Normal, Non-TB, TB):
+       317    716    123
+       453    608    128
+       178    309     93
+
+[citra 32x32 | gboost] TBX11K test: akurasi 0.964, macro-F1 0.925, TB recall 0.714
+  matriks kebingungan (baris = label, kolom = prediksi; Normal, Non-TB, TB):
+       747     13      0
+        10    749      1
+        17     19     90
+
+[citra 32x32 | gboost] RS all: akurasi 0.437, macro-F1 0.321, TB recall 0.038
+  matriks kebingungan (baris = label, kolom = prediksi; Normal, Non-TB, TB):
+       296    850     10
+       213    960     16
+        72    486     22
+
+[tepi citra saja | gboost] TBX11K test: akurasi 0.948, macro-F1 0.902, TB recall 0.675
+  matriks kebingungan (baris = label, kolom = prediksi; Normal, Non-TB, TB):
+       740     20      0
+        20    735      5
+        17     24     85
+
+[tepi citra saja | gboost] RS all: akurasi 0.422, macro-F1 0.292, TB recall 0.022
+  matriks kebingungan (baris = label, kolom = prediksi; Normal, Non-TB, TB):
+       233    915      8
+       188    989     12
+        91    476     13
+
+Ringkas:
+test_set                     TBX11K test  RS all  RS projection=AP  RS projection=PA
+features                                                                            
+statistik intensitas global        0.974   0.348             0.368             0.297
+citra 32x32                        0.964   0.437             0.485             0.316
+tepi citra saja                    0.948   0.422             0.468             0.305
+
+==============================================================================
+C. PEMISAHAN DOMAIN (TBX11K test vs RS, ciri intensitas global, CV 5 lipatan)
+==============================================================================
+AUC = 0.997  (0,5 = tidak bisa dibedakan; 1,0 = terpisah sempurna)
+
+==============================================================================
+D. MATRIKS KEBINGUNGAN CNN (gabungan run; proporsi per baris label)
+==============================================================================
+RSUD Haji:
+sel                   Normal→Normal  Normal→Non-TB  Non-TB→Non-TB  Non-TB→Normal  TB→TB  TB→Normal  TB→Non-TB
+strategy       ratio                                                                                         
+baseline       orig           0.195          0.502          0.550          0.131  0.598      0.040      0.362
+               10             0.236          0.605          0.649          0.168  0.428      0.074      0.498
+               20             0.270          0.663          0.721          0.195  0.266      0.106      0.629
+               50             0.171          0.771          0.809          0.129  0.130      0.075      0.795
+classic_aug    orig           0.165          0.767          0.773          0.136  0.521      0.032      0.447
+               10             0.266          0.654          0.711          0.200  0.494      0.056      0.450
+               20             0.265          0.692          0.734          0.214  0.349      0.068      0.583
+               50             0.186          0.788          0.831          0.130  0.288      0.040      0.672
+classic_gap100 orig           0.258          0.507          0.540          0.177  0.661      0.049      0.290
+               10             0.187          0.565          0.621          0.126  0.590      0.041      0.369
+               20             0.197          0.628          0.675          0.131  0.521      0.050      0.430
+               50             0.288          0.642          0.686          0.226  0.343      0.144      0.513
+gan_gap100     orig           0.217          0.540          0.573          0.156  0.562      0.059      0.379
+               10             0.218          0.578          0.620          0.154  0.522      0.076      0.402
+               20             0.279          0.658          0.721          0.212  0.226      0.127      0.647
+               50             0.206          0.725          0.773          0.139  0.221      0.079      0.700
+gan_gap100_aug orig           0.170          0.717          0.728          0.133  0.597      0.028      0.375
+               10             0.244          0.666          0.698          0.172  0.544      0.053      0.403
+               20             0.224          0.709          0.754          0.164  0.402      0.058      0.540
+               50             0.157          0.766          0.799          0.120  0.321      0.057      0.622
+
+Test TBX11K:
+sel                   Normal→Normal  Normal→Non-TB  Non-TB→Non-TB  Non-TB→Normal  TB→TB  TB→Normal  TB→Non-TB
+strategy       ratio                                                                                         
+baseline       orig           0.992          0.008          0.994          0.002  0.976      0.010      0.014
+               10             0.992          0.008          0.997          0.001  0.947      0.027      0.026
+               20             0.992          0.008          0.996          0.001  0.912      0.036      0.052
+               50             0.992          0.008          0.996          0.000  0.838      0.055      0.107
+classic_aug    orig           0.990          0.009          0.995          0.001  0.963      0.008      0.029
+               10             0.990          0.010          0.992          0.001  0.962      0.010      0.029
+               20             0.991          0.009          0.995          0.001  0.901      0.023      0.076
+               50             0.991          0.009          0.992          0.002  0.833      0.033      0.134
+classic_gap100 orig           0.992          0.008          0.994          0.001  0.960      0.019      0.021
+               10             0.992          0.008          0.997          0.001  0.954      0.019      0.027
+               20             0.992          0.008          0.993          0.001  0.916      0.029      0.056
+               50             0.992          0.008          0.996          0.002  0.802      0.071      0.126
+gan_gap100     orig           0.991          0.009          0.995          0.000  0.967      0.012      0.021
+               10             0.992          0.008          0.996          0.001  0.954      0.019      0.027
+               20             0.992          0.008          0.994          0.002  0.875      0.060      0.065
+               50             0.992          0.008          0.995          0.001  0.818      0.057      0.125
+gan_gap100_aug orig           0.991          0.009          0.990          0.001  0.963      0.009      0.028
+               10             0.991          0.009          0.994          0.000  0.937      0.011      0.052
+               20             0.992          0.008          0.990          0.002  0.911      0.035      0.054
+               50             0.991          0.009          0.994          0.002  0.802      0.030      0.168

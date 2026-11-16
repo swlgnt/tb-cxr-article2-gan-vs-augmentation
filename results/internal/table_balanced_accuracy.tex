@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\caption{Test balanced accuracy (mean $\pm$ SD over seeds).}
+\label{tab:balanced_accuracy}
+\begin{tabular}{llcccc}
+\toprule
+Model & Strategy & 10:1 & 20:1 & 50:1 & orig (6.0:1) \\
+\midrule
+resnet50 & baseline & 0.977 $\pm$ 0.006 & 0.962 $\pm$ 0.014 & 0.940 $\pm$ 0.014 & 0.987 $\pm$ 0.006 \\
+ & weighted\_ce & 0.982 $\pm$ 0.012 & \textbf{0.975 $\pm$ 0.006} & 0.942 $\pm$ 0.021 & 0.989 $\pm$ 0.005 \\
+ & focal & 0.975 $\pm$ 0.013 & 0.959 $\pm$ 0.012 & 0.923 $\pm$ 0.009 & 0.985 $\pm$ 0.011 \\
+ & classic\_gap50 & 0.980 $\pm$ 0.006 & 0.959 $\pm$ 0.012 & \textbf{0.952 $\pm$ 0.011} & 0.986 $\pm$ 0.008 \\
+ & classic\_gap100 & 0.981 $\pm$ 0.005 & 0.966 $\pm$ 0.015 & 0.933 $\pm$ 0.019 & 0.982 $\pm$ 0.006 \\
+ & gan\_gap50 & 0.972 $\pm$ 0.010 & 0.954 $\pm$ 0.014 & 0.927 $\pm$ 0.020 & 0.986 $\pm$ 0.010 \\
+ & gan\_gap100 & 0.977 $\pm$ 0.004 & 0.944 $\pm$ 0.009 & 0.931 $\pm$ 0.031 & 0.985 $\pm$ 0.005 \\
+\addlinespace
+densenet201 & baseline & 0.980 $\pm$ 0.007 & 0.971 $\pm$ 0.006 & 0.945 $\pm$ 0.005 & 0.988 $\pm$ 0.006 \\
+ & weighted\_ce & 0.983 $\pm$ 0.003 & 0.966 $\pm$ 0.007 & 0.948 $\pm$ 0.017 & \textbf{0.992 $\pm$ 0.003} \\
+ & focal & 0.984 $\pm$ 0.007 & 0.972 $\pm$ 0.007 & 0.942 $\pm$ 0.016 & 0.991 $\pm$ 0.004 \\
+ & classic\_gap50 & \textbf{0.986 $\pm$ 0.007} & 0.969 $\pm$ 0.008 & 0.934 $\pm$ 0.010 & 0.988 $\pm$ 0.005 \\
+ & classic\_gap100 & 0.982 $\pm$ 0.005 & 0.968 $\pm$ 0.008 & 0.927 $\pm$ 0.012 & 0.982 $\pm$ 0.005 \\
+ & gan\_gap50 & 0.977 $\pm$ 0.007 & 0.967 $\pm$ 0.009 & 0.935 $\pm$ 0.010 & 0.984 $\pm$ 0.007 \\
+ & gan\_gap100 & 0.984 $\pm$ 0.003 & 0.964 $\pm$ 0.003 & 0.939 $\pm$ 0.013 & 0.984 $\pm$ 0.007 \\
+\bottomrule
+\end{tabular}
+\end{table}

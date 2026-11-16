@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering
+\caption{Test macro AUC: loss-level balancing versus adding TB images (mean $\pm$ SD over seeds; best per row in bold).}
+\label{tab:loss_macro_auc}
+\begin{tabular}{lccccc}
+\toprule
+Model & Original (CE) & Weighted CE & Focal loss & Classical 100\% & GAN 100\% \\
+\midrule
+resnet50 & 0.998 $\pm$ 0.001 & 0.998 $\pm$ 0.001 & \textbf{0.998 $\pm$ 0.001} & 0.997 $\pm$ 0.001 & 0.998 $\pm$ 0.000 \\
+densenet201 & 0.998 $\pm$ 0.001 & 0.998 $\pm$ 0.001 & 0.998 $\pm$ 0.001 & \textbf{0.998 $\pm$ 0.001} & 0.998 $\pm$ 0.000 \\
+\midrule
+All models & 0.998 $\pm$ 0.001 & 0.998 $\pm$ 0.001 & \textbf{0.998 $\pm$ 0.001} & 0.998 $\pm$ 0.001 & 0.998 $\pm$ 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

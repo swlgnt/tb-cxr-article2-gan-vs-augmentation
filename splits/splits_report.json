@@ -1,0 +1,78 @@
+{
+  "split": {
+    "seed": 2026,
+    "test_frac": 0.2,
+    "val_frac": 0.1
+  },
+  "imbalance": {
+    "design": "fix_majority",
+    "ratios": [
+      "orig",
+      10,
+      20,
+      50
+    ],
+    "minority_n": null,
+    "majority_n": null
+  },
+  "split_summary": {
+    "Normal": {
+      "train": 2660,
+      "val": 380,
+      "test": 760
+    },
+    "Abnormal_nonTB": {
+      "train": 2660,
+      "val": 380,
+      "test": 760
+    },
+    "Abnormal_TB": {
+      "train": 441,
+      "val": 63,
+      "test": 126
+    },
+    "total": {
+      "train": 5761,
+      "val": 823,
+      "test": 1646
+    }
+  },
+  "subsets": [
+    {
+      "design": "fix_majority",
+      "ratio": "orig",
+      "n_total": 5761,
+      "n_Normal": 2660,
+      "n_Abnormal_nonTB": 2660,
+      "n_Abnormal_TB": 441,
+      "actual_ratio_major_to_tb": 6.032
+    },
+    {
+      "design": "fix_majority",
+      "ratio": "10",
+      "n_total": 5586,
+      "n_Normal": 2660,
+      "n_Abnormal_nonTB": 2660,
+      "n_Abnormal_TB": 266,
+      "actual_ratio_major_to_tb": 10.0
+    },
+    {
+      "design": "fix_majority",
+      "ratio": "20",
+      "n_total": 5453,
+      "n_Normal": 2660,
+      "n_Abnormal_nonTB": 2660,
+      "n_Abnormal_TB": 133,
+      "actual_ratio_major_to_tb": 20.0
+    },
+    {
+      "design": "fix_majority",
+      "ratio": "50",
+      "n_total": 5373,
+      "n_Normal": 2660,
+      "n_Abnormal_nonTB": 2660,
+      "n_Abnormal_TB": 53,
+      "actual_ratio_major_to_tb": 50.189
+    }
+  ]
+}

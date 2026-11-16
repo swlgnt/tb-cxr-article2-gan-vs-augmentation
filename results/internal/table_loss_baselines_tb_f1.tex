@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering
+\caption{Test TB F1-score: loss-level balancing versus adding TB images (mean $\pm$ SD over seeds; best per row in bold).}
+\label{tab:loss_tb_f1}
+\begin{tabular}{lccccc}
+\toprule
+Model & Original (CE) & Weighted CE & Focal loss & Classical 100\% & GAN 100\% \\
+\midrule
+resnet50 & 0.975 $\pm$ 0.011 & \textbf{0.976 $\pm$ 0.012} & 0.971 $\pm$ 0.023 & 0.963 $\pm$ 0.008 & 0.971 $\pm$ 0.012 \\
+densenet201 & 0.977 $\pm$ 0.012 & \textbf{0.986 $\pm$ 0.008} & 0.976 $\pm$ 0.006 & 0.967 $\pm$ 0.011 & 0.969 $\pm$ 0.012 \\
+\midrule
+All models & 0.976 $\pm$ 0.011 & \textbf{0.981 $\pm$ 0.011} & 0.973 $\pm$ 0.016 & 0.965 $\pm$ 0.009 & 0.970 $\pm$ 0.012 \\
+\bottomrule
+\end{tabular}
+\end{table}

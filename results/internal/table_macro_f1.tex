@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\caption{Test macro F1-score (mean $\pm$ SD over seeds).}
+\label{tab:macro_f1}
+\begin{tabular}{llcccc}
+\toprule
+Model & Strategy & 10:1 & 20:1 & 50:1 & orig (6.0:1) \\
+\midrule
+resnet50 & baseline & 0.984 $\pm$ 0.004 & 0.972 $\pm$ 0.009 & 0.957 $\pm$ 0.008 & 0.987 $\pm$ 0.005 \\
+ & weighted\_ce & 0.983 $\pm$ 0.008 & 0.978 $\pm$ 0.005 & 0.956 $\pm$ 0.012 & 0.988 $\pm$ 0.005 \\
+ & focal & 0.978 $\pm$ 0.008 & 0.970 $\pm$ 0.008 & 0.945 $\pm$ 0.006 & 0.985 $\pm$ 0.009 \\
+ & classic\_gap50 & 0.983 $\pm$ 0.004 & 0.969 $\pm$ 0.005 & \textbf{0.965 $\pm$ 0.006} & 0.987 $\pm$ 0.004 \\
+ & classic\_gap100 & 0.985 $\pm$ 0.002 & 0.972 $\pm$ 0.006 & 0.954 $\pm$ 0.010 & 0.983 $\pm$ 0.003 \\
+ & gan\_gap50 & 0.978 $\pm$ 0.005 & 0.967 $\pm$ 0.009 & 0.950 $\pm$ 0.014 & 0.985 $\pm$ 0.007 \\
+ & gan\_gap100 & 0.982 $\pm$ 0.002 & 0.958 $\pm$ 0.010 & 0.950 $\pm$ 0.017 & 0.986 $\pm$ 0.005 \\
+\addlinespace
+densenet201 & baseline & 0.984 $\pm$ 0.004 & \textbf{0.979 $\pm$ 0.004} & 0.962 $\pm$ 0.003 & 0.988 $\pm$ 0.005 \\
+ & weighted\_ce & 0.984 $\pm$ 0.002 & 0.975 $\pm$ 0.006 & 0.963 $\pm$ 0.011 & \textbf{0.992 $\pm$ 0.003} \\
+ & focal & 0.986 $\pm$ 0.006 & 0.978 $\pm$ 0.004 & 0.958 $\pm$ 0.009 & 0.988 $\pm$ 0.002 \\
+ & classic\_gap50 & \textbf{0.989 $\pm$ 0.005} & 0.977 $\pm$ 0.005 & 0.952 $\pm$ 0.007 & 0.987 $\pm$ 0.003 \\
+ & classic\_gap100 & 0.986 $\pm$ 0.002 & 0.976 $\pm$ 0.003 & 0.950 $\pm$ 0.008 & 0.984 $\pm$ 0.005 \\
+ & gan\_gap50 & 0.981 $\pm$ 0.007 & 0.975 $\pm$ 0.006 & 0.957 $\pm$ 0.006 & 0.984 $\pm$ 0.006 \\
+ & gan\_gap100 & 0.986 $\pm$ 0.002 & 0.975 $\pm$ 0.003 & 0.957 $\pm$ 0.008 & 0.985 $\pm$ 0.005 \\
+\bottomrule
+\end{tabular}
+\end{table}

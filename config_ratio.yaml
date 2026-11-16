@@ -1,0 +1,62 @@
+# =============================================================================
+#  DESAIN RASIO (artikel 2): apakah manfaat strategi penyeimbangan berubah ketika
+#  ketidakseimbangan kelas diperparah?
+#
+#  Mewarisi config.yaml (artikel 1) dan HANYA mengganti bagian di bawah ini.
+#  config.yaml dan semua kode lama tidak diubah. Lihat PANDUAN_DESAIN_RASIO.md.
+# =============================================================================
+_base_: config.yaml
+
+paths:
+  work_dir: ./work_ratio              # folder hasil TERPISAH: work/ (artikel 1) tidak disentuh
+
+imbalance:
+  # fix_majority: Normal & Abnormal_nonTB tetap (seluruh data latih), jumlah TB = n_mayoritas / rasio.
+  # Subset bersarang: TB rasio 50 ⊂ rasio 20 ⊂ rasio 10 ⊂ orig.
+  #   orig ≈ 6:1 (441 TB) | 10:1 (266 TB) | 20:1 (133 TB) | 50:1 (53 TB)
+  design: fix_majority
+  ratios: [orig, 10, 20, 50]
+  majority_n: null                    # null = seluruh kelas mayoritas di data latih
+
+# Citra GAN dilatih ULANG per rasio, hanya dari citra TB subset rasio tersebut
+# (generator rasio 50 tidak boleh "melihat" citra TB yang dibuang dari subset rasio 50).
+# {ratio} diganti otomatis: synthetic/gan_r10/synthetic.csv, dst. Untuk rasio orig
+# dipakai generator artikel 1 (disalin sebagai gan_rorig oleh 10_setup_ratio_study.py).
+strategies:
+  gan_gap30:  {synthetic_csv: "synthetic/gan_r{ratio}/synthetic.csv"}
+  gan_gap50:  {synthetic_csv: "synthetic/gan_r{ratio}/synthetic.csv"}
+  gan_gap100: {synthetic_csv: "synthetic/gan_r{ratio}/synthetic.csv"}
+
+experiment:
+  models: [resnet50, densenet201]     # dua model terbaik pada peringkat Friedman artikel 1
+  # dosis 30% tidak dipakai; focal tetap dipakai (dirancang untuk ketidakseimbangan ekstrem)
+  strategies: [baseline, weighted_ce, focal, classic_gap50, classic_gap100, gan_gap50, gan_gap100]
+  seeds: [42, 43, 44, 45, 123]
+
+# ---------------------------------------------------------------- khusus desain rasio
+ratio_study:
+  source_work_dir: ./work             # hasil artikel 1 (sumber run rasio orig & generator GAN)
+  source_design: fix_minority         # desain run artikel 1
+  source_generator: gan               # nama generator artikel 1 (work/gan/gan, work/synthetic/gan)
+
+# 02b_train_gan_ratio.py (tahap 2). Arsitektur & hiperparameter GAN = bagian `gan` di config.yaml (tidak diubah).
+gan_ratio:
+  select_metric: kid                  # KID tak bias untuk sampel kecil (53-266 citra); FID tetap dicatat
+  max_frac_closer_p5: 0.10            # checkpoint DITOLAK bila >10% citra sintetis lebih dekat ke citra latih
+                                      # daripada persentil-5 citra TB validasi asli (wajar: ~5%; GAN orig: 3,4%)
+
+# 09_synthetic_checks.py. Ambang keputusan DITETAPKAN SEBELUM melihat hasil.
+synthetic_checks:
+  n_synthetic: 500                    # jumlah citra sintetis yang diperiksa (uji a dan c)
+  sample_seed: 2026
+  # (a) model baseline (dilatih data asli saja) memprediksi citra sintetis
+  a_good_frac_tb: 0.70                # >= 70% citra sintetis diprediksi TB -> BAIK
+  a_bad_frac_tb: 0.50                 # <  50% -> BURUK
+  a_min_real_tb_recall: 0.80          # syarat sah: model baseline harus mengenali >= 80% TB validasi ASLI
+  # (b) latih dengan TB sintetis (tanpa TB asli), uji pada data asli
+  tstr_model: resnet50
+  tstr_seeds: [42, 43, 44]
+  b_good_rel_recall: 0.80             # TB recall >= 80% dari baseline data asli -> BAIK
+  b_bad_rel_recall: 0.50              # <  50% -> BURUK
+  # (c) sidik jari: asli vs sintetis dibedakan dari ciri sederhana (validasi silang 5 lipatan)
+  c_strong_acc: 0.90                  # akurasi >= 0.90 -> sidik jari KUAT (risiko shortcut "sintetis = TB")

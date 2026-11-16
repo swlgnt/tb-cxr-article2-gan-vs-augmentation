@@ -1,0 +1,5 @@
+design,ratio,n_total,n_Normal,n_Abnormal_nonTB,n_Abnormal_TB,actual_ratio_major_to_tb
+fix_majority,orig,5761,2660,2660,441,6.032
+fix_majority,10,5586,2660,2660,266,10.0
+fix_majority,20,5453,2660,2660,133,20.0
+fix_majority,50,5373,2660,2660,53,50.189

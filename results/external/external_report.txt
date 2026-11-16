@@ -1,0 +1,345 @@
+VALIDASI EKSTERNAL - DESAIN RASIO (artikel 2)   rencana analisis: lihat docstring (ditetapkan 11 Nov 2026)
+Data: data\RSUD_Haji\data.csv | 2925 citra | per kelas: Normal 1156, Abnormal_nonTB 1189, Abnormal_TB 580
+projection per kelas:
+projection       AP   PA
+label                   
+Normal          781  375
+Abnormal_nonTB  966  223
+Abnormal_TB     354  226
+Run artikel 2: 280 | checkpoint ditemukan: 280 (dari folder run 220, dari artikel 1 60) | val_predictions ada: 280
+Checkpoint per rasio × strategi (ditemukan/total):
+strategy baseline weighted_ce  focal classic_gap50 classic_gap100 gan_gap50 gan_gap100
+ratio                                                                                 
+orig        10/10       10/10  10/10         10/10          10/10     10/10      10/10
+10          10/10       10/10  10/10         10/10          10/10     10/10      10/10
+20          10/10       10/10  10/10         10/10          10/10     10/10      10/10
+50          10/10       10/10  10/10         10/10          10/10     10/10      10/10
+
+Run dengan prediksi eksternal: 280/280
+
+==============================================================================
+A. PERFORMA INTERNAL (test TBX11K) vs EKSTERNAL, aturan argmax, semua citra (rata-rata [CI 95%] atas 10 run)
+==============================================================================
+BASELINE, internal -> eksternal [CI 95% eksternal]:
+                          tb_recall                 tb_specificity                         tb_auc                       macro_f1
+orig  0.976 -> 0.598 [0.492, 0.704]  0.998 -> 0.689 [0.545, 0.833]  1.000 -> 0.703 [0.667, 0.740]  0.987 -> 0.398 [0.348, 0.447]
+10    0.947 -> 0.428 [0.331, 0.525]  0.999 -> 0.829 [0.722, 0.936]  1.000 -> 0.703 [0.671, 0.734]  0.984 -> 0.410 [0.375, 0.445]
+20    0.912 -> 0.266 [0.190, 0.341]  0.999 -> 0.925 [0.898, 0.951]  0.999 -> 0.679 [0.649, 0.708]  0.976 -> 0.403 [0.374, 0.432]
+50    0.838 -> 0.130 [0.045, 0.216]  0.998 -> 0.940 [0.873, 1.008]  0.995 -> 0.642 [0.606, 0.678]  0.960 -> 0.318 [0.285, 0.352]
+
+Eksternal macro_f1 per strategi:
+ratio           orig    10    20    50
+strategy                              
+baseline       0.398 0.410 0.403 0.318
+weighted_ce    0.398 0.367 0.352 0.358
+focal          0.409 0.418 0.362 0.345
+classic_gap50  0.395 0.432 0.441 0.448
+classic_gap100 0.441 0.413 0.425 0.427
+gan_gap50      0.373 0.405 0.412 0.334
+gan_gap100     0.409 0.414 0.386 0.361
+
+Eksternal tb_recall per strategi:
+ratio           orig    10    20    50
+strategy                              
+baseline       0.598 0.428 0.266 0.130
+weighted_ce    0.622 0.565 0.291 0.215
+focal          0.547 0.457 0.278 0.172
+classic_gap50  0.700 0.603 0.498 0.436
+classic_gap100 0.661 0.590 0.521 0.343
+gan_gap50      0.627 0.494 0.333 0.105
+gan_gap100     0.562 0.522 0.226 0.221
+
+Kesesuaian pola gain internal vs eksternal (Spearman antar sel rasio × strategi):
+   metric  n_cells  spearman_rho  p_value
+ macro_f1       24       -0.2983   0.1569
+tb_recall       24        0.2696   0.2027
+
+==============================================================================
+B. ANALISIS UTAMA EKSTERNAL - E-H1/E-H2 (argmax, semua citra; metode sama dengan 05b)
+==============================================================================
+
+--- utama: semua citra, argmax ---  (run: 280, pasangan gain: 240)
+Gain macro_f1 (rata-rata [CI 95%]):
+ratio                              orig                       10                       20                       50
+strategy                                                                                                          
+weighted_ce     +0.000 [-0.035, +0.036]  -0.042 [-0.098, +0.013]  -0.051 [-0.100, -0.002]  +0.040 [-0.011, +0.091]
+focal           +0.011 [-0.065, +0.088]  +0.008 [-0.042, +0.058]  -0.041 [-0.077, -0.005]  +0.026 [-0.021, +0.074]
+classic_gap50   -0.003 [-0.072, +0.066]  +0.023 [-0.026, +0.071]  +0.038 [-0.004, +0.081]  +0.130 [+0.079, +0.181]
+classic_gap100  +0.044 [-0.028, +0.116]  +0.003 [-0.060, +0.066]  +0.022 [-0.014, +0.057]  +0.109 [+0.060, +0.157]
+gan_gap50       -0.024 [-0.071, +0.022]  -0.004 [-0.058, +0.049]  +0.009 [-0.036, +0.054]  +0.016 [-0.029, +0.061]
+gan_gap100      +0.011 [-0.048, +0.070]  +0.004 [-0.057, +0.066]  -0.017 [-0.061, +0.027]  +0.042 [-0.021, +0.106]
+Gain tb_recall (rata-rata [CI 95%]):
+ratio                              orig                       10                       20                       50
+strategy                                                                                                          
+weighted_ce     +0.024 [-0.076, +0.124]  +0.137 [-0.012, +0.286]  +0.025 [-0.077, +0.127]  +0.084 [-0.020, +0.188]
+focal           -0.050 [-0.201, +0.100]  +0.029 [-0.110, +0.169]  +0.012 [-0.124, +0.148]  +0.042 [-0.033, +0.117]
+classic_gap50   +0.102 [-0.026, +0.230]  +0.175 [+0.053, +0.297]  +0.232 [+0.104, +0.359]  +0.306 [+0.206, +0.405]
+classic_gap100  +0.063 [-0.042, +0.167]  +0.162 [-0.005, +0.329]  +0.255 [+0.137, +0.373]  +0.213 [+0.089, +0.337]
+gan_gap50       +0.029 [-0.081, +0.139]  +0.066 [-0.049, +0.181]  +0.067 [-0.014, +0.149]  -0.025 [-0.134, +0.083]
+gan_gap100      -0.036 [-0.216, +0.144]  +0.094 [-0.043, +0.232]  -0.040 [-0.161, +0.080]  +0.090 [-0.046, +0.226]
+E-H1 (M1, method × log2r; estimate = kemiringan GAN − klasik):
+   metric  estimate  ci95_lo  ci95_hi  p_value  p_holm_primary
+tb_recall   -0.0542  -0.0917  -0.0167   0.0046          0.0093
+ macro_f1   -0.0223  -0.0393  -0.0054   0.0098          0.0098
+E-H2 (M2, kemiringan semua strategi sama):
+   metric  statistic  df  p_value  p_holm_primary  lack_of_fit_p
+tb_recall    17.2437   5   0.0041          0.0081         0.4279
+ macro_f1    15.2710   5   0.0093          0.0093         0.0434
+[macro_f1] kemiringan gain per kelipatan dua rasio:
+      strategy  estimate  ci95_lo  ci95_hi  p_value
+   weighted_ce    0.0144  -0.0056   0.0345   0.1576
+         focal    0.0018  -0.0217   0.0252   0.8815
+ classic_gap50    0.0420   0.0195   0.0645   0.0003
+classic_gap100    0.0242   0.0003   0.0481   0.0473
+     gan_gap50    0.0127  -0.0053   0.0306   0.1676
+    gan_gap100    0.0089  -0.0153   0.0330   0.4708
+[tb_recall] kemiringan gain per kelipatan dua rasio:
+      strategy  estimate  ci95_lo  ci95_hi  p_value
+   weighted_ce    0.0053  -0.0364   0.0469   0.8040
+         focal    0.0237  -0.0214   0.0688   0.3036
+ classic_gap50    0.0646   0.0216   0.1075   0.0033
+classic_gap100    0.0485   0.0013   0.0956   0.0439
+     gan_gap50   -0.0193  -0.0633   0.0247   0.3900
+    gan_gap100    0.0240  -0.0369   0.0848   0.4401
+ART ANOVA (ketahanan):
+   metric model_family           effect       F  p_value
+ macro_f1           M1           method  8.6132   0.0040
+ macro_f1           M1             dose  0.1934   0.6609
+ macro_f1           M1            ratio  6.9202   0.0002
+ macro_f1           M1   method × ratio  1.7648   0.1572
+ macro_f1           M2         strategy  3.8333   0.0025
+ macro_f1           M2            ratio  9.4574   0.0000
+ macro_f1           M2 strategy × ratio  0.9369   0.5243
+tb_recall           M1           method 42.2900   0.0000
+tb_recall           M1             dose  0.7974   0.3735
+tb_recall           M1            ratio  3.4599   0.0184
+tb_recall           M1   method × ratio  2.2457   0.0861
+tb_recall           M2         strategy 11.3229   0.0000
+tb_recall           M2            ratio  4.4282   0.0049
+tb_recall           M2 strategy × ratio  1.1173   0.3431
+Wilcoxon strategi vs baseline per rasio (Holm per rasio × metrik): 6 signifikan:
+ratio    metric      treatment  mean_diff  p_holm
+   20 tb_recall classic_gap100     0.2547  0.0488
+   20 tb_recall  classic_gap50     0.2319  0.0234
+   50  macro_f1 classic_gap100     0.1085  0.0117
+   50  macro_f1  classic_gap50     0.1299  0.0117
+   50 tb_recall classic_gap100     0.2131  0.0488
+   50 tb_recall  classic_gap50     0.3055  0.0117
+
+==============================================================================
+C. ANALISIS SENSITIVITAS - hanya projection=PA (ditetapkan sebelumnya)
+==============================================================================
+
+--- sensitivitas: projection=PA, argmax ---  (run: 280, pasangan gain: 240)
+Gain macro_f1 (rata-rata [CI 95%]):
+ratio                              orig                       10                       20                       50
+strategy                                                                                                          
+weighted_ce     +0.001 [-0.055, +0.056]  -0.043 [-0.106, +0.021]  -0.061 [-0.098, -0.024]  +0.023 [-0.041, +0.086]
+focal           +0.012 [-0.069, +0.092]  -0.007 [-0.073, +0.059]  -0.045 [-0.077, -0.012]  +0.019 [-0.043, +0.081]
+classic_gap50   +0.005 [-0.083, +0.094]  +0.008 [-0.059, +0.076]  +0.034 [-0.011, +0.079]  +0.125 [+0.069, +0.182]
+classic_gap100  +0.041 [-0.021, +0.104]  -0.017 [-0.105, +0.071]  +0.009 [-0.035, +0.052]  +0.110 [+0.066, +0.154]
+gan_gap50       -0.015 [-0.061, +0.030]  +0.003 [-0.064, +0.070]  +0.020 [-0.012, +0.052]  -0.003 [-0.047, +0.041]
+gan_gap100      +0.022 [-0.046, +0.091]  +0.015 [-0.056, +0.087]  -0.015 [-0.053, +0.022]  +0.038 [-0.040, +0.117]
+Gain tb_recall (rata-rata [CI 95%]):
+ratio                              orig                       10                       20                       50
+strategy                                                                                                          
+weighted_ce     +0.002 [-0.117, +0.121]  +0.144 [-0.002, +0.290]  +0.057 [-0.059, +0.172]  +0.113 [-0.029, +0.256]
+focal           -0.069 [-0.182, +0.045]  +0.076 [-0.072, +0.223]  +0.002 [-0.135, +0.139]  +0.046 [-0.036, +0.128]
+classic_gap50   +0.046 [-0.059, +0.151]  +0.268 [+0.159, +0.376]  +0.340 [+0.228, +0.453]  +0.404 [+0.255, +0.552]
+classic_gap100  +0.060 [+0.006, +0.114]  +0.265 [+0.125, +0.404]  +0.374 [+0.275, +0.472]  +0.288 [+0.149, +0.427]
+gan_gap50       +0.002 [-0.114, +0.118]  +0.087 [+0.007, +0.166]  +0.127 [+0.041, +0.213]  -0.047 [-0.159, +0.066]
+gan_gap100      -0.066 [-0.223, +0.091]  +0.124 [+0.003, +0.245]  -0.006 [-0.156, +0.143]  +0.073 [-0.066, +0.212]
+E-H1 (M1, method × log2r; estimate = kemiringan GAN − klasik):
+   metric  estimate  ci95_lo  ci95_hi  p_value  p_holm_primary
+tb_recall   -0.0838  -0.1249  -0.0427   0.0001          0.0001
+ macro_f1   -0.0297  -0.0498  -0.0096   0.0038          0.0038
+E-H2 (M2, kemiringan semua strategi sama):
+   metric  statistic  df  p_value  p_holm_primary  lack_of_fit_p
+tb_recall    25.1595   5   0.0001          0.0003         0.0020
+ macro_f1    13.4983   5   0.0191          0.0191         0.0622
+[macro_f1] kemiringan gain per kelipatan dua rasio:
+      strategy  estimate  ci95_lo  ci95_hi  p_value
+   weighted_ce    0.0083  -0.0166   0.0332   0.5131
+         focal    0.0008  -0.0264   0.0281   0.9518
+ classic_gap50    0.0398   0.0124   0.0672   0.0044
+classic_gap100    0.0271   0.0034   0.0507   0.0248
+     gan_gap50    0.0040  -0.0143   0.0222   0.6691
+    gan_gap100    0.0035  -0.0253   0.0323   0.8112
+[tb_recall] kemiringan gain per kelipatan dua rasio:
+      strategy  estimate  ci95_lo  ci95_hi  p_value
+   weighted_ce    0.0215  -0.0312   0.0742   0.4236
+         focal    0.0235  -0.0177   0.0646   0.2642
+ classic_gap50    0.1063   0.0538   0.1587   0.0001
+classic_gap100    0.0683   0.0187   0.1180   0.0070
+     gan_gap50   -0.0178  -0.0651   0.0295   0.4610
+    gan_gap100    0.0249  -0.0334   0.0831   0.4031
+ART ANOVA (ketahanan):
+   metric model_family           effect       F  p_value
+ macro_f1           M1           method  5.1439   0.0250
+ macro_f1           M1             dose  0.1862   0.6668
+ macro_f1           M1            ratio  4.6831   0.0039
+ macro_f1           M1   method × ratio  2.9238   0.0365
+ macro_f1           M2         strategy  2.7929   0.0185
+ macro_f1           M2            ratio  6.7338   0.0002
+ macro_f1           M2 strategy × ratio  1.2032   0.2720
+tb_recall           M1           method 86.0567   0.0000
+tb_recall           M1             dose  0.8461   0.3594
+tb_recall           M1            ratio 14.7323   0.0000
+tb_recall           M1   method × ratio  5.8246   0.0009
+tb_recall           M2         strategy 22.0565   0.0000
+tb_recall           M2            ratio 15.5650   0.0000
+tb_recall           M2 strategy × ratio  2.2365   0.0066
+Wilcoxon strategi vs baseline per rasio (Holm per rasio × metrik): 8 signifikan:
+ratio    metric      treatment  mean_diff  p_holm
+   10 tb_recall classic_gap100     0.2646  0.0293
+   10 tb_recall  classic_gap50     0.2677  0.0117
+   20 tb_recall classic_gap100     0.3739  0.0117
+   20 tb_recall  classic_gap50     0.3403  0.0117
+   50  macro_f1 classic_gap100     0.1104  0.0117
+   50  macro_f1  classic_gap50     0.1253  0.0195
+   50 tb_recall classic_gap100     0.2881  0.0117
+   50 tb_recall  classic_gap50     0.4035  0.0117
+
+==============================================================================
+D. SEKUNDER S2 - diskriminasi: spesifisitas TB pada sensitivitas 0.9 (target WHO tes triase: sensitivitas >= 90%, spesifisitas >= 70%; ambang dari label eksternal -> ukuran diskriminasi, BUKAN aturan pakai)
+==============================================================================
+spec_at_sens_0.9 per run (rata-rata [CI 95%], proporsi run yang memenuhi target WHO):
+ratio                                            orig                                     10                                     20                                     50
+strategy                                                                                                                                                                  
+baseline        0.211 [0.174, 0.249] (0% run >= 0.70)  0.231 [0.198, 0.265] (0% run >= 0.70)  0.200 [0.159, 0.241] (0% run >= 0.70)  0.209 [0.172, 0.246] (0% run >= 0.70)
+weighted_ce     0.217 [0.196, 0.239] (0% run >= 0.70)  0.204 [0.162, 0.246] (0% run >= 0.70)  0.162 [0.130, 0.194] (0% run >= 0.70)  0.218 [0.190, 0.247] (0% run >= 0.70)
+focal           0.263 [0.211, 0.314] (0% run >= 0.70)  0.266 [0.230, 0.303] (0% run >= 0.70)  0.222 [0.186, 0.259] (0% run >= 0.70)  0.265 [0.223, 0.308] (0% run >= 0.70)
+classic_gap50   0.263 [0.201, 0.326] (0% run >= 0.70)  0.284 [0.250, 0.317] (0% run >= 0.70)  0.266 [0.212, 0.319] (0% run >= 0.70)  0.281 [0.247, 0.315] (0% run >= 0.70)
+classic_gap100  0.288 [0.252, 0.325] (0% run >= 0.70)  0.264 [0.222, 0.306] (0% run >= 0.70)  0.265 [0.231, 0.300] (0% run >= 0.70)  0.260 [0.218, 0.302] (0% run >= 0.70)
+gan_gap50       0.238 [0.194, 0.281] (0% run >= 0.70)  0.233 [0.201, 0.264] (0% run >= 0.70)  0.238 [0.213, 0.262] (0% run >= 0.70)  0.242 [0.186, 0.299] (0% run >= 0.70)
+gan_gap100      0.242 [0.204, 0.281] (0% run >= 0.70)  0.257 [0.228, 0.286] (0% run >= 0.70)  0.221 [0.199, 0.244] (0% run >= 0.70)  0.198 [0.170, 0.226] (0% run >= 0.70)
+
+--- S2: spec_at_sens_0.9 & TB AUC ---  (run: 280, pasangan gain: 240)
+Gain spec_at_sens_0.9 (rata-rata [CI 95%]):
+ratio                              orig                       10                       20                       50
+strategy                                                                                                          
+weighted_ce     +0.006 [-0.022, +0.033]  -0.027 [-0.090, +0.036]  -0.039 [-0.086, +0.009]  +0.009 [-0.048, +0.067]
+focal           +0.051 [-0.018, +0.120]  +0.035 [-0.005, +0.075]  +0.022 [-0.021, +0.066]  +0.056 [+0.006, +0.106]
+classic_gap50   +0.052 [-0.014, +0.118]  +0.052 [-0.004, +0.109]  +0.065 [+0.014, +0.117]  +0.072 [+0.029, +0.115]
+classic_gap100  +0.077 [+0.024, +0.129]  +0.033 [-0.027, +0.092]  +0.065 [+0.006, +0.124]  +0.051 [-0.011, +0.112]
+gan_gap50       +0.026 [-0.030, +0.083]  +0.001 [-0.032, +0.035]  +0.037 [-0.006, +0.081]  +0.033 [-0.050, +0.116]
+gan_gap100      +0.031 [-0.017, +0.079]  +0.026 [-0.030, +0.081]  +0.021 [-0.026, +0.068]  -0.011 [-0.052, +0.029]
+Gain tb_auc (rata-rata [CI 95%]):
+ratio                              orig                       10                       20                       50
+strategy                                                                                                          
+weighted_ce     +0.002 [-0.017, +0.021]  -0.034 [-0.090, +0.022]  -0.043 [-0.090, +0.004]  +0.037 [-0.024, +0.098]
+focal           +0.007 [-0.057, +0.071]  +0.013 [-0.024, +0.051]  -0.008 [-0.052, +0.036]  +0.053 [-0.003, +0.109]
+classic_gap50   +0.034 [-0.017, +0.085]  +0.045 [+0.000, +0.090]  +0.053 [+0.021, +0.085]  +0.099 [+0.054, +0.144]
+classic_gap100  +0.067 [+0.028, +0.106]  +0.031 [-0.012, +0.074]  +0.053 [+0.017, +0.090]  +0.082 [+0.038, +0.127]
+gan_gap50       +0.003 [-0.048, +0.053]  -0.009 [-0.045, +0.028]  +0.020 [-0.016, +0.056]  +0.040 [-0.034, +0.113]
+gan_gap100      +0.010 [-0.036, +0.057]  +0.022 [-0.025, +0.069]  +0.007 [-0.021, +0.036]  +0.016 [-0.037, +0.069]
+E-H1 (M1, method × log2r; estimate = kemiringan GAN − klasik):
+          metric  estimate  ci95_lo  ci95_hi  p_value  p_holm_primary
+spec_at_sens_0.9   -0.0056  -0.0247   0.0135   0.5659          0.6831
+          tb_auc   -0.0072  -0.0222   0.0077   0.3415          0.6831
+E-H2 (M2, kemiringan semua strategi sama):
+          metric  statistic  df  p_value  p_holm_primary  lack_of_fit_p
+spec_at_sens_0.9     4.8842   5   0.4302          0.8603         0.7980
+          tb_auc     4.7624   5   0.4456          0.8603         0.3145
+[spec_at_sens_0.9] kemiringan gain per kelipatan dua rasio:
+      strategy  estimate  ci95_lo  ci95_hi  p_value
+   weighted_ce    0.0023  -0.0172   0.0217   0.8175
+         focal    0.0017  -0.0210   0.0243   0.8866
+ classic_gap50    0.0074  -0.0122   0.0269   0.4612
+classic_gap100   -0.0037  -0.0261   0.0188   0.7494
+     gan_gap50    0.0061  -0.0208   0.0329   0.6579
+    gan_gap100   -0.0136  -0.0306   0.0035   0.1184
+[tb_auc] kemiringan gain per kelipatan dua rasio:
+      strategy  estimate  ci95_lo  ci95_hi  p_value
+   weighted_ce    0.0126  -0.0080   0.0331   0.2308
+         focal    0.0129  -0.0100   0.0358   0.2709
+ classic_gap50    0.0206   0.0023   0.0388   0.0270
+classic_gap100    0.0083  -0.0085   0.0252   0.3314
+     gan_gap50    0.0144  -0.0098   0.0386   0.2446
+    gan_gap100    0.0001  -0.0193   0.0194   0.9954
+ART ANOVA (ketahanan):
+          metric model_family           effect       F  p_value
+spec_at_sens_0.9           M1           method 10.8948   0.0012
+spec_at_sens_0.9           M1             dose  0.7903   0.3757
+spec_at_sens_0.9           M1            ratio  1.0986   0.3523
+spec_at_sens_0.9           M1   method × ratio  0.2082   0.8906
+spec_at_sens_0.9           M2         strategy  6.2436   0.0000
+spec_at_sens_0.9           M2            ratio  1.3589   0.2567
+spec_at_sens_0.9           M2 strategy × ratio  0.7504   0.7307
+          tb_auc           M1           method 19.7857   0.0000
+          tb_auc           M1             dose  0.0091   0.9241
+          tb_auc           M1            ratio  2.2137   0.0897
+          tb_auc           M1   method × ratio  0.2674   0.8488
+          tb_auc           M2         strategy  7.4528   0.0000
+          tb_auc           M2            ratio  4.3673   0.0053
+          tb_auc           M2 strategy × ratio  0.6550   0.8259
+Wilcoxon strategi vs baseline per rasio (Holm per rasio × metrik): 4 signifikan:
+ratio           metric      treatment  mean_diff  p_holm
+ orig           tb_auc classic_gap100     0.0671  0.0234
+   50 spec_at_sens_0.9  classic_gap50     0.0722  0.0117
+   50           tb_auc classic_gap100     0.0823  0.0195
+   50           tb_auc  classic_gap50     0.0990  0.0117
+
+==============================================================================
+E. SEKUNDER S1 - transfer aturan keputusan dari TBX11K (baseline; semua citra)
+==============================================================================
+
+tb_recall baseline per aturan:
+ratio        orig    10    20    50
+rule                               
+default     0.598 0.428 0.266 0.130
+prior_shift 0.690 0.568 0.456 0.307
+spec_0.99   0.821 0.784 0.615 0.404
+
+tb_specificity baseline per aturan:
+ratio        orig    10    20    50
+rule                               
+default     0.689 0.829 0.925 0.940
+prior_shift 0.577 0.720 0.793 0.846
+spec_0.99   0.370 0.456 0.622 0.782
+spec_0.99 = ambang yang memberi spesifisitas TB 0,99 di validasi TBX11K; spesifisitas eksternal yang
+tercapai menunjukkan apakah titik operasi itu bertahan di rumah sakit lain.
+
+==============================================================================
+F. SEKUNDER S3 - ensemble per rasio × strategi (rata-rata probabilitas run; CI bootstrap per citra)
+==============================================================================
+tb_recall ensemble [CI 95% bootstrap]:
+ratio                           orig                    10                    20                    50
+strategy                                                                                              
+baseline        0.633 [0.597, 0.672]  0.424 [0.384, 0.464]  0.236 [0.204, 0.273]  0.069 [0.049, 0.092]
+weighted_ce     0.650 [0.611, 0.689]  0.598 [0.557, 0.638]  0.257 [0.223, 0.291]  0.171 [0.141, 0.202]
+focal           0.579 [0.543, 0.618]  0.464 [0.422, 0.504]  0.226 [0.192, 0.261]  0.128 [0.099, 0.155]
+classic_gap50   0.745 [0.707, 0.780]  0.629 [0.591, 0.668]  0.507 [0.466, 0.544]  0.445 [0.400, 0.485]
+classic_gap100  0.710 [0.674, 0.744]  0.621 [0.579, 0.660]  0.545 [0.504, 0.583]  0.343 [0.303, 0.382]
+gan_gap50       0.684 [0.644, 0.722]  0.503 [0.462, 0.542]  0.324 [0.287, 0.364]  0.071 [0.050, 0.092]
+gan_gap100      0.595 [0.555, 0.635]  0.543 [0.504, 0.584]  0.210 [0.178, 0.244]  0.157 [0.129, 0.184]
+spec_at_sens_0.9 ensemble [CI 95% bootstrap]:
+ratio                           orig                    10                    20                    50
+strategy                                                                                              
+baseline        0.181 [0.127, 0.268]  0.233 [0.178, 0.305]  0.303 [0.223, 0.346]  0.210 [0.147, 0.291]
+weighted_ce     0.232 [0.171, 0.290]  0.202 [0.157, 0.267]  0.179 [0.138, 0.245]  0.228 [0.168, 0.273]
+focal           0.228 [0.165, 0.305]  0.245 [0.190, 0.347]  0.219 [0.166, 0.266]  0.319 [0.265, 0.359]
+classic_gap50   0.304 [0.187, 0.351]  0.302 [0.243, 0.408]  0.326 [0.263, 0.381]  0.374 [0.275, 0.472]
+classic_gap100  0.310 [0.218, 0.398]  0.319 [0.253, 0.382]  0.333 [0.254, 0.376]  0.348 [0.257, 0.438]
+gan_gap50       0.190 [0.147, 0.253]  0.254 [0.187, 0.303]  0.272 [0.226, 0.347]  0.310 [0.213, 0.366]
+gan_gap100      0.290 [0.226, 0.348]  0.269 [0.209, 0.337]  0.224 [0.177, 0.265]  0.286 [0.202, 0.349]
+DeLong TB AUC ensemble strategi vs baseline (Holm per rasio): 18 signifikan:
+ratio       strategy  auc_a  auc_b  auc_diff                               auc_a_ci95                               auc_b_ci95        z  p_value  p_holm
+ orig  classic_gap50 0.7712 0.7457    0.0255 [0.7469046005348945, 0.7954114056411219]   [0.72009262796736, 0.7713182976998704]   4.0942   0.0000  0.0002
+ orig classic_gap100 0.8022 0.7457    0.0565  [0.778966598351485, 0.8254095504611022]   [0.72009262796736, 0.7713182976998704]   8.0331   0.0000  0.0000
+   10    weighted_ce 0.6962 0.7264   -0.0302 [0.6702000414603646, 0.7222005173220778] [0.7012031364112522, 0.7516812103279581]  -6.3126   0.0000  0.0000
+   10          focal 0.7518 0.7264    0.0253 [0.7276789962251026, 0.7758545674834482] [0.7012031364112522, 0.7516812103279581]   4.6180   0.0000  0.0000
+   10  classic_gap50 0.7824 0.7264    0.0560 [0.7594148521540164, 0.8054318502943328] [0.7012031364112522, 0.7516812103279581]   7.3834   0.0000  0.0000
+   10 classic_gap100 0.7762 0.7264    0.0498  [0.7529810687130007, 0.799412137668883] [0.7012031364112522, 0.7516812103279581]   6.1834   0.0000  0.0000
+   10     gan_gap100 0.7589 0.7264    0.0324 [0.7346516302541627, 0.7830500093311618] [0.7012031364112522, 0.7516812103279581]   5.2600   0.0000  0.0000
+   20    weighted_ce 0.6655 0.7336   -0.0681 [0.6394431991853591, 0.6914912909256621]  [0.7094965565707517, 0.757661740613279] -10.0150   0.0000  0.0000
+   20          focal 0.6911 0.7336   -0.0425 [0.6651527871964734, 0.7170602853717202]  [0.7094965565707517, 0.757661740613279]  -7.3171   0.0000  0.0000
+   20  classic_gap50 0.7717 0.7336    0.0381 [0.7486112561432817, 0.7948458425994579]  [0.7094965565707517, 0.757661740613279]   4.4865   0.0000  0.0000
+   20 classic_gap100 0.7738 0.7336    0.0402 [0.7504568982335802, 0.7970690189783896]  [0.7094965565707517, 0.757661740613279]   4.4888   0.0000  0.0000
+   20     gan_gap100 0.7075 0.7336   -0.0261 [0.6821294267135881, 0.7328180036224167]  [0.7094965565707517, 0.757661740613279]  -3.5723   0.0004  0.0007
+   50    weighted_ce 0.6983 0.6507    0.0476 [0.6728025696734854, 0.7238844386347274]  [0.6249914748120671, 0.676408422254325]   6.3663   0.0000  0.0000
+   50          focal 0.7251 0.6507    0.0744 [0.7017891169428562, 0.7483321976663636]  [0.6249914748120671, 0.676408422254325]  10.4613   0.0000  0.0000
+   50  classic_gap50 0.7861 0.6507    0.1354   [0.7637112893815747, 0.80842311250064]  [0.6249914748120671, 0.676408422254325]  13.6133   0.0000  0.0000
+   50 classic_gap100 0.7817 0.6507    0.1310 [0.7593048220097071, 0.8041199261705737]  [0.6249914748120671, 0.676408422254325]  12.3791   0.0000  0.0000
+   50      gan_gap50 0.7184 0.6507    0.0677 [0.6948891308069982, 0.7418993406289256]  [0.6249914748120671, 0.676408422254325]   8.3927   0.0000  0.0000
+   50     gan_gap100 0.7189 0.6507    0.0682  [0.694789670883215, 0.7430810739149617]  [0.6249914748120671, 0.676408422254325]   8.6915   0.0000  0.0000

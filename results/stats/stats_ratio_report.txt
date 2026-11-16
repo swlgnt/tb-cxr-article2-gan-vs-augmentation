@@ -1,0 +1,256 @@
+
+==============================================================================
+STATUS DATA
+==============================================================================
+Run: 280 | rasio: orig (=6.03:1, log2r=0.00), 10 (=10.00:1, log2r=0.73), 20 (=20.00:1, log2r=1.73), 50 (=50.19:1, log2r=3.06)
+Jumlah run per rasio × strategi (lengkap = model × seed = 10):
+strategy  baseline  classic_gap100  classic_gap50  focal  gan_gap100  gan_gap50  weighted_ce
+ratio                                                                                       
+orig            10              10             10     10          10         10           10
+10              10              10             10     10          10         10           10
+20              10              10             10     10          10         10           10
+50              10              10             10     10          10         10           10
+Pasangan gain (strategi vs baseline, rasio/model/seed sama): 240
+
+==============================================================================
+DESKRIPTIF: baseline per rasio & gain rata-rata [CI 95%] (gabungan model)
+==============================================================================
+ratio baseline_macro_f1 baseline_tb_recall
+ orig     0.987 ± 0.005      0.976 ± 0.014
+   10     0.984 ± 0.004      0.947 ± 0.020
+   20     0.976 ± 0.007      0.912 ± 0.034
+   50     0.960 ± 0.007      0.838 ± 0.032
+
+Gain macro_f1:
+ratio                              orig                       10                       20                       50
+strategy                                                                                                          
+weighted_ce     +0.002 [-0.003, +0.008]  -0.000 [-0.006, +0.005]  +0.001 [-0.006, +0.008]  -0.000 [-0.008, +0.008]
+focal           -0.001 [-0.007, +0.005]  -0.002 [-0.008, +0.004]  -0.002 [-0.009, +0.005]  -0.008 [-0.016, +0.000]
+classic_gap50   +0.000 [-0.005, +0.005]  +0.002 [-0.003, +0.007]  -0.003 [-0.009, +0.004]  -0.001 [-0.011, +0.008]
+classic_gap100  -0.004 [-0.009, +0.002]  +0.002 [-0.002, +0.006]  -0.002 [-0.008, +0.003]  -0.007 [-0.015, +0.001]
+gan_gap50       -0.003 [-0.009, +0.003]  -0.005 [-0.010, +0.000]  -0.005 [-0.013, +0.003]  -0.006 [-0.015, +0.003]
+gan_gap100      -0.002 [-0.008, +0.004]  +0.000 [-0.004, +0.004]  -0.009 [-0.018, -0.001]  -0.006 [-0.015, +0.003]
+
+Gain tb_recall:
+ratio                              orig                       10                       20                       50
+strategy                                                                                                          
+weighted_ce     +0.007 [-0.009, +0.024]  +0.013 [-0.008, +0.035]  +0.013 [-0.015, +0.041]  +0.013 [-0.022, +0.048]
+focal           +0.002 [-0.017, +0.021]  +0.006 [-0.025, +0.037]  -0.002 [-0.037, +0.034]  -0.026 [-0.064, +0.011]
+classic_gap50   -0.002 [-0.022, +0.017]  +0.017 [-0.000, +0.034]  -0.008 [-0.037, +0.021]  +0.006 [-0.031, +0.044]
+classic_gap100  -0.016 [-0.034, +0.002]  +0.007 [-0.015, +0.029]  +0.004 [-0.035, +0.043]  -0.036 [-0.069, -0.003]
+gan_gap50       -0.006 [-0.027, +0.015]  -0.010 [-0.028, +0.009]  -0.017 [-0.053, +0.018]  -0.033 [-0.072, +0.007]
+gan_gap100      -0.009 [-0.025, +0.007]  +0.007 [-0.007, +0.021]  -0.037 [-0.072, -0.001]  -0.020 [-0.064, +0.024]
+
+==============================================================================
+1. ANALISIS UTAMA - M1: Δ ~ metode × dosis × log2(rasio)   (SE HC3)
+==============================================================================
+
+[macro_f1]  n = 160, R² = 0.065
+Uji interaksi (selisih kemiringan; efek tetap blok):
+                 term  estimate  ci95_lo  ci95_hi  p_value  p_holm_primary
+  method × log2r (H1)   -0.0002  -0.0027   0.0023   0.8876          1.0000
+         dose × log2r   -0.0011  -0.0036   0.0015   0.4113             NaN
+method × dose × log2r   -0.0002  -0.0052   0.0048   0.9333             NaN
+          quantity               cell  estimate  ci95_lo  ci95_hi  p_value
+      gain_at_orig        classic_100   -0.0005  -0.0045   0.0036   0.8237
+slope_per_doubling        classic_100   -0.0018  -0.0045   0.0010   0.2123
+      gain_at_orig         classic_50    0.0007  -0.0028   0.0043   0.6893
+slope_per_doubling         classic_50   -0.0008  -0.0038   0.0022   0.5952
+      gain_at_orig            gan_100   -0.0015  -0.0054   0.0025   0.4693
+slope_per_doubling            gan_100   -0.0021  -0.0050   0.0009   0.1761
+      gain_at_orig             gan_50   -0.0036  -0.0077   0.0006   0.0923
+slope_per_doubling             gan_50   -0.0009  -0.0039   0.0021   0.5620
+  slope_difference  GAN − klasik @50%   -0.0001  -0.0040   0.0038   0.9702
+  slope_difference GAN − klasik @100%   -0.0003  -0.0035   0.0029   0.8596
+  slope_difference  klasik 100% − 50%   -0.0009  -0.0044   0.0025   0.5893
+  slope_difference     GAN 100% − 50%   -0.0012  -0.0048   0.0025   0.5352
+
+[tb_recall]  n = 160, R² = 0.073
+Uji interaksi (selisih kemiringan; efek tetap blok):
+                 term  estimate  ci95_lo  ci95_hi  p_value  p_holm_primary
+  method × log2r (H1)   -0.0041  -0.0162   0.0080   0.5026          1.0000
+         dose × log2r   -0.0033  -0.0154   0.0088   0.5947             NaN
+method × dose × log2r    0.0093  -0.0149   0.0334   0.4530             NaN
+          quantity               cell  estimate  ci95_lo  ci95_hi  p_value
+      gain_at_orig        classic_100    0.0007  -0.0159   0.0173   0.9339
+slope_per_doubling        classic_100   -0.0078  -0.0193   0.0036   0.1781
+      gain_at_orig         classic_50    0.0031  -0.0119   0.0181   0.6871
+slope_per_doubling         classic_50    0.0001  -0.0118   0.0119   0.9917
+      gain_at_orig            gan_100   -0.0043  -0.0188   0.0101   0.5569
+slope_per_doubling            gan_100   -0.0074  -0.0210   0.0063   0.2919
+      gain_at_orig             gan_50   -0.0045  -0.0200   0.0111   0.5727
+slope_per_doubling             gan_50   -0.0087  -0.0213   0.0039   0.1768
+  slope_difference  GAN − klasik @50%   -0.0088  -0.0272   0.0097   0.3523
+  slope_difference GAN − klasik @100%    0.0005  -0.0151   0.0161   0.9506
+  slope_difference  klasik 100% − 50%   -0.0079  -0.0237   0.0079   0.3266
+  slope_difference     GAN 100% − 50%    0.0013  -0.0170   0.0196   0.8853
+
+Uji kunci H1 = 'method × log2r (H1)': estimate = (kemiringan GAN − kemiringan klasik), rata-rata dua
+dosis; > 0 berarti keunggulan GAN atas klasik MEMBESAR saat rasio diperparah. p_holm_primary: Holm
+di antara metrik primer. slope_per_doubling = perubahan gain per kelipatan dua rasio (orig 6:1 -> 50:1
+= ±3,06 kelipatan). gain_at_orig = gain di rasio orig menurut garis lurus; bila kurva melengkung (uji
+kelinearan di M2), nilai sebenarnya ada di tabel gain per rasio (DESKRIPTIF).
+
+==============================================================================
+1. ANALISIS UTAMA - M2: Δ ~ strategi × log2(rasio)   (SE HC3)
+==============================================================================
+Uji kunci H2 (omnibus, efek tetap blok):
+   metric                                test  statistic  df  p_value   n     r2 excluded  lack_of_fit_F  lack_of_fit_df  lack_of_fit_p  p_holm_primary
+ macro_f1 kemiringan semua strategi sama (H2)     1.4263   5   0.9214 240 0.0797        -         0.7248              12         0.7264          1.0000
+tb_recall kemiringan semua strategi sama (H2)     3.2539   5   0.6609 240 0.0930        -         1.0547              12         0.4002          1.0000
+lack_of_fit_*: uji kelinearan DIAGNOSTIK (garis lurus pada log2 rasio vs rata-rata tiap rasio; OLS biasa,
+p cenderung terlalu kecil). p kecil = gain tidak naik linear (mis. datar lalu melonjak): kemiringan & H1/H2
+tetap sah sebagai laju RATA-RATA, tetapi bentuk kurva dilaporkan dari tabel gain per rasio, gambar, dan ART.
+
+[macro_f1] kemiringan gain per kelipatan dua rasio:
+      strategy  estimate  ci95_lo  ci95_hi  p_value
+   weighted_ce   -0.0007  -0.0034   0.0020   0.6105
+ classic_gap50   -0.0008  -0.0039   0.0022   0.6003
+     gan_gap50   -0.0009  -0.0039   0.0021   0.5612
+classic_gap100   -0.0018  -0.0046   0.0010   0.2155
+    gan_gap100   -0.0021  -0.0050   0.0009   0.1744
+         focal   -0.0023  -0.0050   0.0005   0.1097
+[macro_f1] selisih kemiringan berpasangan a − b (efek tetap blok; Holm dalam metrik), 5 teratas;
+lengkap: ratio_m2_slope_pairs.csv
+          a             b  estimate  ci95_lo  ci95_hi  p_value  p_holm
+weighted_ce         focal    0.0016  -0.0022   0.0053   0.4117  1.0000
+      focal     gan_gap50   -0.0014  -0.0049   0.0021   0.4443  1.0000
+weighted_ce    gan_gap100    0.0014  -0.0022   0.0049   0.4536  1.0000
+      focal classic_gap50   -0.0014  -0.0054   0.0025   0.4786  1.0000
+  gan_gap50    gan_gap100    0.0012  -0.0021   0.0045   0.4915  1.0000
+
+[tb_recall] kemiringan gain per kelipatan dua rasio:
+      strategy  estimate  ci95_lo  ci95_hi  p_value
+   weighted_ce    0.0014  -0.0097   0.0124   0.8098
+ classic_gap50    0.0001  -0.0119   0.0120   0.9918
+    gan_gap100   -0.0074  -0.0210   0.0063   0.2901
+classic_gap100   -0.0078  -0.0193   0.0036   0.1794
+     gan_gap50   -0.0087  -0.0213   0.0039   0.1751
+         focal   -0.0097  -0.0221   0.0028   0.1287
+[tb_recall] selisih kemiringan berpasangan a − b (efek tetap blok; Holm dalam metrik), 5 teratas;
+lengkap: ratio_m2_slope_pairs.csv
+          a              b  estimate  ci95_lo  ci95_hi  p_value  p_holm
+weighted_ce          focal    0.0110  -0.0051   0.0272   0.1813  1.0000
+weighted_ce classic_gap100    0.0092  -0.0051   0.0235   0.2075  1.0000
+weighted_ce      gan_gap50    0.0101  -0.0057   0.0258   0.2118  1.0000
+      focal  classic_gap50   -0.0097  -0.0274   0.0080   0.2816  1.0000
+weighted_ce     gan_gap100    0.0087  -0.0077   0.0252   0.2996  1.0000
+
+==============================================================================
+2. KETAHANAN - ART ANOVA (rasio sebagai kategori)
+==============================================================================
+   metric model_family                effect      F  df  df_resid  p_value  partial_eta_sq
+ macro_f1           M1                method 4.2097   1       128   0.0422          0.0318
+ macro_f1           M1                  dose 0.5585   1       128   0.4562          0.0043
+ macro_f1           M1                 ratio 2.4571   3       128   0.0659          0.0545
+ macro_f1           M1        method × ratio 0.4824   3       128   0.6951          0.0112
+ macro_f1           M1          dose × ratio 0.8792   3       128   0.4538          0.0202
+ macro_f1           M1         method × dose 1.4027   1       128   0.2385          0.0108
+ macro_f1           M1 method × dose × ratio 0.6732   3       128   0.5700          0.0155
+ macro_f1           M2              strategy 2.1823   5       192   0.0578          0.0538
+ macro_f1           M2                 ratio 2.1116   3       192   0.1001          0.0319
+ macro_f1           M2      strategy × ratio 0.6407  15       192   0.8387          0.0477
+tb_recall           M1                method 4.8971   1       128   0.0287          0.0368
+tb_recall           M1                  dose 1.0825   1       128   0.3001          0.0084
+tb_recall           M1                 ratio 3.0137   3       128   0.0325          0.0660
+tb_recall           M1        method × ratio 1.1957   3       128   0.3141          0.0273
+tb_recall           M1          dose × ratio 0.5541   3       128   0.6463          0.0128
+tb_recall           M1         method × dose 1.8845   1       128   0.1722          0.0145
+tb_recall           M1 method × dose × ratio 1.9686   3       128   0.1220          0.0441
+tb_recall           M2              strategy 3.4629   5       192   0.0051          0.0827
+tb_recall           M2                 ratio 2.7520   3       192   0.0439          0.0412
+tb_recall           M2      strategy × ratio 0.8619  15       192   0.6076          0.0631
+Konsisten dengan analisis utama bila efek 'method × ratio' (M1) dan 'strategy × ratio' (M2) searah dengan H1/H2.
+ART hanya memakai faktorial lengkap (rasio/strategi dengan data tidak lengkap dikeluarkan).
+
+==============================================================================
+3. LANJUTAN - Wilcoxon per rasio (gabungan model, pasangan model × seed; Holm per rasio × metrik)
+==============================================================================
+
+[macro_f1] strategi vs baseline:
+ratio      treatment  n_pairs  mean_diff  p_value  p_holm  rank_biserial
+ orig classic_gap100       10    -0.0038   0.1934  1.0000        -0.4909
+ orig  classic_gap50       10     0.0001   0.9219  1.0000         0.0545
+ orig          focal       10    -0.0008   1.0000  1.0000        -0.0182
+ orig     gan_gap100       10    -0.0020   0.3223  1.0000        -0.3818
+ orig      gan_gap50       10    -0.0031   0.2324  1.0000        -0.4545
+ orig    weighted_ce       10     0.0025   0.3750  1.0000         0.3455
+   10 classic_gap100       10     0.0019   0.4316  1.0000         0.3091
+   10  classic_gap50       10     0.0020   0.3750  1.0000         0.3455
+   10          focal       10    -0.0018   0.6250  1.0000        -0.2000
+   10     gan_gap100       10     0.0002   1.0000  1.0000         0.0182
+   10      gan_gap50       10    -0.0049   0.0488  0.2930        -0.7091
+   10    weighted_ce       10    -0.0001   0.9219  1.0000        -0.0545
+   20 classic_gap100       10    -0.0022   0.3223  1.0000        -0.3818
+   20  classic_gap50       10    -0.0026   0.5566  1.0000        -0.2364
+   20          focal       10    -0.0019   0.6953  1.0000        -0.1636
+   20     gan_gap100       10    -0.0093   0.0371  0.2227        -0.7455
+   20      gan_gap50       10    -0.0051   0.1602  0.8008        -0.5273
+   20    weighted_ce       10     0.0007   1.0000  1.0000         0.0182
+   50 classic_gap100       10    -0.0075   0.0840  0.4199        -0.6364
+   50  classic_gap50       10    -0.0011   0.5566  1.0000        -0.2364
+   50          focal       10    -0.0080   0.0488  0.2930        -0.7091
+   50     gan_gap100       10    -0.0061   0.1602  0.6406        -0.5273
+   50      gan_gap50       10    -0.0061   0.1602  0.6406        -0.5273
+   50    weighted_ce       10    -0.0003   0.9219  1.0000        -0.0545
+
+[tb_recall] strategi vs baseline:
+ratio      treatment  n_pairs  mean_diff  p_value  p_holm  rank_biserial
+ orig classic_gap100       10    -0.0159   0.1016  0.6094        -0.6000
+ orig  classic_gap50       10    -0.0024   0.8203  1.0000        -0.1111
+ orig          focal       10     0.0016   0.3164  1.0000         0.4000
+ orig     gan_gap100       10    -0.0087   0.2500  1.0000        -0.5000
+ orig      gan_gap50       10    -0.0063   0.5469  1.0000        -0.2778
+ orig    weighted_ce       10     0.0071   0.5410  1.0000         0.2364
+   10 classic_gap100       10     0.0071   0.5938  1.0000         0.2222
+   10  classic_gap50       10     0.0167   0.0938  0.5625         0.6444
+   10          focal       10     0.0063   0.6250  1.0000         0.2000
+   10     gan_gap100       10     0.0071   0.2891  1.0000         0.4000
+   10      gan_gap50       10    -0.0095   0.4102  1.0000        -0.3091
+   10    weighted_ce       10     0.0135   0.1914  0.9570         0.5111
+   20 classic_gap100       10     0.0040   0.8262  1.0000         0.0909
+   20  classic_gap50       10    -0.0079   0.6328  1.0000        -0.2000
+   20          focal       10    -0.0016   0.9805  1.0000        -0.0182
+   20     gan_gap100       10    -0.0365   0.0547  0.3281        -0.7333
+   20      gan_gap50       10    -0.0175   0.2637  1.0000        -0.4182
+   20    weighted_ce       10     0.0127   0.5156  1.0000         0.2667
+   50 classic_gap100       10    -0.0357   0.0273  0.1641        -0.7818
+   50  classic_gap50       10     0.0063   0.7656  0.8359         0.1389
+   50          focal       10    -0.0262   0.2070  0.8281        -0.5111
+   50     gan_gap100       10    -0.0198   0.2637  0.8281        -0.4182
+   50      gan_gap50       10    -0.0325   0.1035  0.5176        -0.6000
+   50    weighted_ce       10     0.0127   0.4180  0.8359         0.3333
+
+[macro_f1] GAN vs klasik pada dosis sama (mean_diff > 0 = GAN lebih baik):
+ratio  dose_pct  n_pairs  mean_diff  p_value  p_holm  rank_biserial
+ orig        50       10    -0.0032   0.1309  0.2617        -0.5636
+ orig       100       10     0.0018   0.4922  0.4922         0.2727
+   10        50       10    -0.0069   0.0488  0.0977        -0.7091
+   10       100       10    -0.0017   0.1309  0.1309        -0.5636
+   20        50       10    -0.0026   0.5566  0.5566        -0.2364
+   20       100       10    -0.0071   0.0371  0.0742        -0.7455
+   50        50       10    -0.0050   0.4316  0.8633        -0.3091
+   50       100       10     0.0014   0.8457  0.8633         0.0909
+
+[tb_recall] GAN vs klasik pada dosis sama (mean_diff > 0 = GAN lebih baik):
+ratio  dose_pct  n_pairs  mean_diff  p_value  p_holm  rank_biserial
+ orig        50       10    -0.0040   0.8203  0.8203        -0.1111
+ orig       100       10     0.0071   0.3242  0.6484         0.3818
+   10        50       10    -0.0262   0.0527  0.1055        -0.6909
+   10       100       10     0.0000   0.9062  0.9062         0.0714
+   20        50       10    -0.0095   0.3438  0.3438        -0.3778
+   20       100       10    -0.0405   0.0352  0.0703        -0.7455
+   50        50       10    -0.0389   0.1289  0.2578        -0.6000
+   50       100       10     0.0159   0.4922  0.4922         0.3056
+
+==============================================================================
+3. LANJUTAN - DeLong (AUC TB) & McNemar pada ensemble antar-seed, per rasio (Holm per rasio)
+==============================================================================
+Jumlah perbandingan signifikan (Holm) per rasio:
+       delong_p_holm  mcnemar_tb_p_holm
+ratio                                  
+orig               0                  0
+10                 0                  0
+20                 0                  0
+50                 0                  0
+Rincian: ratio_delong_mcnemar_vs_baseline.csv

@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\caption{Test TB sensitivity (mean $\pm$ SD over seeds).}
+\label{tab:tb_recall}
+\begin{tabular}{llcccc}
+\toprule
+Model & Strategy & 10:1 & 20:1 & 50:1 & orig (6.0:1) \\
+\midrule
+resnet50 & baseline & 0.940 $\pm$ 0.017 & 0.900 $\pm$ 0.043 & 0.832 $\pm$ 0.043 & 0.975 $\pm$ 0.015 \\
+ & weighted\_ce & 0.959 $\pm$ 0.035 & \textbf{0.940 $\pm$ 0.018} & 0.848 $\pm$ 0.065 & 0.979 $\pm$ 0.012 \\
+ & focal & 0.941 $\pm$ 0.038 & 0.890 $\pm$ 0.034 & 0.784 $\pm$ 0.029 & 0.970 $\pm$ 0.031 \\
+ & classic\_gap50 & 0.957 $\pm$ 0.023 & 0.890 $\pm$ 0.037 & \textbf{0.871 $\pm$ 0.033} & 0.971 $\pm$ 0.025 \\
+ & classic\_gap100 & 0.952 $\pm$ 0.017 & 0.914 $\pm$ 0.049 & 0.811 $\pm$ 0.058 & 0.960 $\pm$ 0.018 \\
+ & gan\_gap50 & 0.930 $\pm$ 0.035 & 0.875 $\pm$ 0.041 & 0.794 $\pm$ 0.063 & 0.973 $\pm$ 0.029 \\
+ & gan\_gap100 & 0.943 $\pm$ 0.014 & 0.848 $\pm$ 0.023 & 0.808 $\pm$ 0.099 & 0.970 $\pm$ 0.015 \\
+\addlinespace
+densenet201 & baseline & 0.954 $\pm$ 0.022 & 0.924 $\pm$ 0.018 & 0.844 $\pm$ 0.017 & 0.978 $\pm$ 0.015 \\
+ & weighted\_ce & 0.962 $\pm$ 0.010 & 0.910 $\pm$ 0.019 & 0.854 $\pm$ 0.052 & \textbf{0.987 $\pm$ 0.009} \\
+ & focal & 0.965 $\pm$ 0.022 & 0.930 $\pm$ 0.021 & 0.840 $\pm$ 0.051 & 0.986 $\pm$ 0.013 \\
+ & classic\_gap50 & \textbf{0.970 $\pm$ 0.018} & 0.917 $\pm$ 0.024 & 0.817 $\pm$ 0.031 & 0.976 $\pm$ 0.016 \\
+ & classic\_gap100 & 0.956 $\pm$ 0.014 & 0.917 $\pm$ 0.025 & 0.794 $\pm$ 0.036 & 0.960 $\pm$ 0.013 \\
+ & gan\_gap50 & 0.944 $\pm$ 0.020 & 0.914 $\pm$ 0.026 & 0.817 $\pm$ 0.029 & 0.967 $\pm$ 0.022 \\
+ & gan\_gap100 & 0.965 $\pm$ 0.009 & 0.903 $\pm$ 0.010 & 0.829 $\pm$ 0.042 & 0.965 $\pm$ 0.020 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\caption{Test Matthews correlation coefficient (mean $\pm$ SD over seeds).}
+\label{tab:mcc}
+\begin{tabular}{llcccc}
+\toprule
+Model & Strategy & 10:1 & 20:1 & 50:1 & orig (6.0:1) \\
+\midrule
+resnet50 & baseline & 0.984 $\pm$ 0.003 & 0.976 $\pm$ 0.006 & 0.967 $\pm$ 0.005 & 0.985 $\pm$ 0.005 \\
+ & weighted\_ce & 0.983 $\pm$ 0.006 & 0.980 $\pm$ 0.004 & 0.963 $\pm$ 0.008 & 0.986 $\pm$ 0.004 \\
+ & focal & 0.979 $\pm$ 0.006 & 0.974 $\pm$ 0.005 & 0.959 $\pm$ 0.004 & 0.983 $\pm$ 0.007 \\
+ & classic\_gap50 & 0.981 $\pm$ 0.003 & 0.974 $\pm$ 0.004 & 0.970 $\pm$ 0.005 & 0.986 $\pm$ 0.003 \\
+ & classic\_gap100 & 0.985 $\pm$ 0.001 & 0.975 $\pm$ 0.004 & 0.965 $\pm$ 0.006 & 0.982 $\pm$ 0.003 \\
+ & gan\_gap50 & 0.979 $\pm$ 0.003 & 0.972 $\pm$ 0.007 & 0.962 $\pm$ 0.007 & 0.984 $\pm$ 0.005 \\
+ & gan\_gap100 & 0.982 $\pm$ 0.003 & 0.966 $\pm$ 0.007 & 0.963 $\pm$ 0.008 & 0.985 $\pm$ 0.004 \\
+\addlinespace
+densenet201 & baseline & 0.984 $\pm$ 0.003 & \textbf{0.982 $\pm$ 0.002} & 0.970 $\pm$ 0.001 & 0.986 $\pm$ 0.005 \\
+ & weighted\_ce & 0.984 $\pm$ 0.002 & 0.977 $\pm$ 0.004 & \textbf{0.971 $\pm$ 0.007} & \textbf{0.989 $\pm$ 0.002} \\
+ & focal & 0.986 $\pm$ 0.004 & 0.980 $\pm$ 0.003 & 0.967 $\pm$ 0.005 & 0.987 $\pm$ 0.001 \\
+ & classic\_gap50 & \textbf{0.987 $\pm$ 0.005} & 0.979 $\pm$ 0.004 & 0.962 $\pm$ 0.006 & 0.986 $\pm$ 0.002 \\
+ & classic\_gap100 & 0.985 $\pm$ 0.002 & 0.978 $\pm$ 0.001 & 0.962 $\pm$ 0.005 & 0.984 $\pm$ 0.004 \\
+ & gan\_gap50 & 0.981 $\pm$ 0.006 & 0.978 $\pm$ 0.005 & 0.966 $\pm$ 0.004 & 0.984 $\pm$ 0.004 \\
+ & gan\_gap100 & 0.986 $\pm$ 0.002 & 0.979 $\pm$ 0.002 & 0.967 $\pm$ 0.004 & 0.984 $\pm$ 0.004 \\
+\bottomrule
+\end{tabular}
+\end{table}

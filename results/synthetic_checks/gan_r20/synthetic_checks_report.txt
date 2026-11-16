@@ -1,0 +1,33 @@
+PEMERIKSAAN CITRA SINTETIS  generator=gan_r20  rasio=20  (config: config_ratio.yaml)
+
+==============================================================================
+(a) Model baseline rasio orig (data asli) memprediksi citra sintetis  [BAIK >= 0.70, BURUK < 0.50]
+==============================================================================
+  10 dari 10 model baseline sah (mengenali >= 0.80 TB validasi asli); 500 citra sintetis
+  Citra sintetis diprediksi sebagai: Normal 0.007, Abnormal_nonTB 0.004, Abnormal_TB 0.990
+  Pembanding: citra TB validasi ASLI diprediksi TB 0.987
+  Rata-rata P(TB) citra sintetis: 0.984  -> BAIK
+  Visual: fig_a_most_least_tb.png (8 paling & 8 paling tidak mirip TB menurut model)
+
+==============================================================================
+(b) Train on synthetic, test on real  [BAIK >= 0.80, BURUK < 0.50 x TB recall baseline]
+==============================================================================
+  resnet50, seed [42, 43, 44], 133 citra TB sintetis menggantikan TB asli
+  TB recall uji: sintetis 0.148 vs asli 0.907 (relatif 0.16) | TB AUC 0.850 vs 0.999  -> BURUK
+
+==============================================================================
+(c) Sidik jari TB asli vs TB sintetis (5-fold CV)  [KUAT >= 0.90; tebakan = 0.50]
+==============================================================================
+  citra 32x32                        akurasi 0.947 | AUC 0.990 (gboost)
+  tepi citra saja (tengah ditutup)   akurasi 0.932 | AUC 0.981 (gboost)
+  citra 16x16                        akurasi 0.898 | AUC 0.971 (gboost)
+  statistik intensitas global        akurasi 0.895 | AUC 0.962 (gboost)
+  -> KUAT
+
+==============================================================================
+KEPUTUSAN (aturan disepakati sebelum hasil)
+==============================================================================
+  TIDAK KONKLUSIF: (a) dan (b) tidak sejalan / di zona meragukan. Perlu didiskusikan sebelum run GAN.
+  [!] Sidik jari KUAT: citra sintetis dapat dibedakan dari citra asli lewat ciri teknis. Model bisa belajar 'sintetis = TB'. Tulis sebagai keterbatasan; ini juga melemahkan tafsiran (b).
+  Catatan: (a) memakai model yang bisa saja mengandalkan shortcut (lihat 08_leakage_diagnostics.py),
+  sehingga (a) adalah indikator, bukan bukti klinis. Tidak menggantikan penilaian radiolog.

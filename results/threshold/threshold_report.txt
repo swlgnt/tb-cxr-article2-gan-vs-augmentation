@@ -1,0 +1,213 @@
+ANALISIS AMBANG KEPUTUSAN SETELAH PELATIHAN - EKSPLORATIF (tidak ada di rancangan awal; lihat docstring)
+Run dianalisis: 280
+Cek konsistensi 'default' vs metrik utama: selisih maks 1.11e-16 (OK)
+
+==============================================================================
+BASELINE: metrik test per aturan keputusan (rata-rata [CI 95%], gabungan model)
+==============================================================================
+
+tb_recall:
+ratio                          orig                    10                    20                    50
+method                                                                                               
+default        0.976 [0.966, 0.987]  0.947 [0.932, 0.961]  0.912 [0.888, 0.936]  0.838 [0.815, 0.861]
+prior_shift    0.994 [0.989, 0.998]  0.968 [0.953, 0.983]  0.960 [0.947, 0.972]  0.912 [0.897, 0.927]
+val_threshold  0.983 [0.976, 0.991]  0.970 [0.952, 0.988]  0.948 [0.926, 0.969]  0.884 [0.861, 0.907]
+
+tb_precision:
+ratio                          orig                    10                    20                    50
+method                                                                                               
+default        0.976 [0.965, 0.986]  0.987 [0.980, 0.994]  0.981 [0.973, 0.990]  0.979 [0.962, 0.995]
+prior_shift    0.959 [0.949, 0.968]  0.963 [0.950, 0.976]  0.942 [0.920, 0.965]  0.898 [0.831, 0.965]
+val_threshold  0.972 [0.960, 0.984]  0.967 [0.953, 0.981]  0.965 [0.951, 0.980]  0.948 [0.919, 0.976]
+
+macro_f1:
+ratio                          orig                    10                    20                    50
+method                                                                                               
+default        0.987 [0.984, 0.991]  0.984 [0.981, 0.987]  0.976 [0.971, 0.981]  0.960 [0.955, 0.964]
+prior_shift    0.987 [0.985, 0.990]  0.983 [0.980, 0.987]  0.978 [0.974, 0.982]  0.959 [0.944, 0.974]
+val_threshold  0.988 [0.985, 0.991]  0.985 [0.981, 0.988]  0.980 [0.977, 0.983]  0.964 [0.958, 0.970]
+
+Ambang TB terpilih pada validasi (baseline): 
+          min      50%     max
+ratio                         
+orig   0.0875  0.39875  0.8275
+10     0.0050  0.11375  0.6875
+20     0.0050  0.17500  0.6025
+50     0.0050  0.03875  0.6175
+
+==============================================================================
+E1: baseline + aturan vs baseline argmax (Wilcoxon, pasangan model × seed; Holm per rasio × metrik)
+==============================================================================
+
+[tb_recall]
+ratio     treatment  n_pairs  mean_diff  p_value  p_holm
+ orig   prior_shift       10     0.0175   0.0039  0.0078
+ orig val_threshold       10     0.0071   0.2500  0.2500
+   10   prior_shift       10     0.0214   0.0020  0.0039
+   10 val_threshold       10     0.0230   0.0156  0.0156
+   20   prior_shift       10     0.0476   0.0020  0.0039
+   20 val_threshold       10     0.0357   0.0117  0.0117
+   50   prior_shift       10     0.0738   0.0020  0.0039
+   50 val_threshold       10     0.0460   0.0234  0.0234
+
+[tb_precision]
+ratio     treatment  n_pairs  mean_diff  p_value  p_holm
+ orig   prior_shift       10    -0.0167   0.0020  0.0039
+ orig val_threshold       10    -0.0035   0.5625  0.5625
+   10   prior_shift       10    -0.0243   0.0020  0.0039
+   10 val_threshold       10    -0.0196   0.0156  0.0156
+   20   prior_shift       10    -0.0393   0.0039  0.0078
+   20 val_threshold       10    -0.0161   0.0117  0.0117
+   50   prior_shift       10    -0.0802   0.0039  0.0078
+   50 val_threshold       10    -0.0311   0.0078  0.0078
+
+[macro_f1]
+ratio     treatment  n_pairs  mean_diff  p_value  p_holm
+ orig   prior_shift       10    -0.0000   0.8457  0.8750
+ orig val_threshold       10     0.0007   0.4375  0.8750
+   10   prior_shift       10    -0.0005   0.8457  1.0000
+   10 val_threshold       10     0.0007   0.8438  1.0000
+   20   prior_shift       10     0.0019   0.5566  0.5566
+   20 val_threshold       10     0.0041   0.0195  0.0391
+   50   prior_shift       10    -0.0006   0.6250  0.9922
+   50 val_threshold       10     0.0042   0.4961  0.9922
+
+==============================================================================
+E2: strategi pelatihan (argmax) vs baseline + aturan (mean_diff > 0 = strategi lebih baik; Holm per rasio × metrik × aturan)
+==============================================================================
+
+[tb_recall]
+ratio              reference      treatment  n_pairs  mean_diff  p_value  p_holm
+ orig   baseline+prior_shift classic_gap100       10    -0.0333   0.0039  0.0234
+ orig   baseline+prior_shift  classic_gap50       10    -0.0198   0.0312  0.0938
+ orig   baseline+prior_shift          focal       10    -0.0159   0.0703  0.0938
+ orig   baseline+prior_shift     gan_gap100       10    -0.0262   0.0039  0.0234
+ orig   baseline+prior_shift      gan_gap50       10    -0.0238   0.0078  0.0312
+ orig   baseline+prior_shift    weighted_ce       10    -0.0103   0.0469  0.0938
+   10   baseline+prior_shift classic_gap100       10    -0.0143   0.2617  1.0000
+   10   baseline+prior_shift  classic_gap50       10    -0.0048   0.7031  1.0000
+   10   baseline+prior_shift          focal       10    -0.0151   0.2891  1.0000
+   10   baseline+prior_shift     gan_gap100       10    -0.0143   0.1250  0.6250
+   10   baseline+prior_shift      gan_gap50       10    -0.0310   0.0117  0.0703
+   10   baseline+prior_shift    weighted_ce       10    -0.0079   0.5117  1.0000
+   20   baseline+prior_shift classic_gap100       10    -0.0437   0.0234  0.0234
+   20   baseline+prior_shift  classic_gap50       10    -0.0556   0.0039  0.0156
+   20   baseline+prior_shift          focal       10    -0.0492   0.0039  0.0156
+   20   baseline+prior_shift     gan_gap100       10    -0.0841   0.0020  0.0117
+   20   baseline+prior_shift      gan_gap50       10    -0.0651   0.0020  0.0117
+   20   baseline+prior_shift    weighted_ce       10    -0.0349   0.0039  0.0156
+   50   baseline+prior_shift classic_gap100       10    -0.1095   0.0039  0.0156
+   50   baseline+prior_shift  classic_gap50       10    -0.0675   0.0078  0.0176
+   50   baseline+prior_shift          focal       10    -0.1000   0.0020  0.0117
+   50   baseline+prior_shift     gan_gap100       10    -0.0937   0.0059  0.0176
+   50   baseline+prior_shift      gan_gap50       10    -0.1063   0.0020  0.0117
+   50   baseline+prior_shift    weighted_ce       10    -0.0611   0.0195  0.0195
+ orig baseline+val_threshold classic_gap100       10    -0.0230   0.0078  0.0469
+ orig baseline+val_threshold  classic_gap50       10    -0.0095   0.2930  0.8789
+ orig baseline+val_threshold          focal       10    -0.0056   0.7734  1.0000
+ orig baseline+val_threshold     gan_gap100       10    -0.0159   0.0371  0.1855
+ orig baseline+val_threshold      gan_gap50       10    -0.0135   0.0938  0.3750
+ orig baseline+val_threshold    weighted_ce       10    -0.0000   0.8555  1.0000
+   10 baseline+val_threshold classic_gap100       10    -0.0159   0.2031  0.8125
+   10 baseline+val_threshold  classic_gap50       10    -0.0063   0.7617  1.0000
+   10 baseline+val_threshold          focal       10    -0.0167   0.3711  1.0000
+   10 baseline+val_threshold     gan_gap100       10    -0.0159   0.0684  0.3418
+   10 baseline+val_threshold      gan_gap50       10    -0.0325   0.0137  0.0820
+   10 baseline+val_threshold    weighted_ce       10    -0.0095   0.4062  1.0000
+   20 baseline+val_threshold classic_gap100       10    -0.0317   0.0273  0.0586
+   20 baseline+val_threshold  classic_gap50       10    -0.0437   0.0020  0.0117
+   20 baseline+val_threshold          focal       10    -0.0373   0.0195  0.0586
+   20 baseline+val_threshold     gan_gap100       10    -0.0722   0.0020  0.0117
+   20 baseline+val_threshold      gan_gap50       10    -0.0532   0.0098  0.0391
+   20 baseline+val_threshold    weighted_ce       10    -0.0230   0.1035  0.1035
+   50 baseline+val_threshold classic_gap100       10    -0.0817   0.0156  0.0625
+   50 baseline+val_threshold  classic_gap50       10    -0.0397   0.1367  0.2734
+   50 baseline+val_threshold          focal       10    -0.0722   0.0020  0.0117
+   50 baseline+val_threshold     gan_gap100       10    -0.0659   0.0605  0.1816
+   50 baseline+val_threshold      gan_gap50       10    -0.0786   0.0020  0.0117
+   50 baseline+val_threshold    weighted_ce       10    -0.0333   0.2227  0.2734
+
+==============================================================================
+E3: SENSITIVITAS TB PADA SPESIFISITAS TETAP (ambang dipilih di validasi; target utama 0,99)
+==============================================================================
+
+[target spesifisitas 0.99] TB sensitivity [CI 95%] (spesifisitas test tercapai):
+ratio                                       orig                                10                                20                                50
+strategy                                                                                                                                              
+baseline        0.999 [0.997, 1.001] (sp 0.9900)  0.998 [0.996, 1.001] (sp 0.9875)  0.987 [0.981, 0.994] (sp 0.9902)  0.934 [0.910, 0.958] (sp 0.9879)
+weighted_ce     0.999 [0.997, 1.001] (sp 0.9876)  0.990 [0.978, 1.002] (sp 0.9883)  0.979 [0.964, 0.993] (sp 0.9914)  0.940 [0.922, 0.959] (sp 0.9891)
+focal           0.996 [0.991, 1.002] (sp 0.9885)  0.990 [0.984, 0.997] (sp 0.9874)  0.974 [0.959, 0.989] (sp 0.9898)  0.908 [0.879, 0.937] (sp 0.9904)
+classic_gap50   0.998 [0.996, 1.001] (sp 0.9878)  0.996 [0.992, 1.000] (sp 0.9907)  0.981 [0.971, 0.991] (sp 0.9877)  0.938 [0.911, 0.965] (sp 0.9886)
+classic_gap100  0.998 [0.996, 1.001] (sp 0.9872)  0.990 [0.986, 0.995] (sp 0.9911)  0.969 [0.953, 0.985] (sp 0.9889)  0.943 [0.928, 0.958] (sp 0.9913)
+gan_gap50       0.998 [0.995, 1.002] (sp 0.9868)  0.987 [0.977, 0.998] (sp 0.9881)  0.967 [0.947, 0.986] (sp 0.9893)  0.935 [0.912, 0.958] (sp 0.9910)
+gan_gap100      0.994 [0.989, 1.000] (sp 0.9899)  0.994 [0.988, 0.999] (sp 0.9887)  0.961 [0.932, 0.990] (sp 0.9889)  0.935 [0.913, 0.957] (sp 0.9914)
+
+[target spesifisitas 0.995] TB sensitivity [CI 95%] (spesifisitas test tercapai):
+ratio                                       orig                                10                                20                                50
+strategy                                                                                                                                              
+baseline        0.998 [0.994, 1.001] (sp 0.9950)  0.992 [0.985, 0.999] (sp 0.9930)  0.970 [0.955, 0.984] (sp 0.9948)  0.903 [0.858, 0.948] (sp 0.9940)
+weighted_ce     0.998 [0.995, 1.000] (sp 0.9931)  0.981 [0.969, 0.993] (sp 0.9927)  0.954 [0.938, 0.970] (sp 0.9949)  0.911 [0.886, 0.936] (sp 0.9940)
+focal           0.993 [0.985, 1.001] (sp 0.9928)  0.980 [0.968, 0.993] (sp 0.9930)  0.956 [0.939, 0.974] (sp 0.9956)  0.875 [0.848, 0.901] (sp 0.9953)
+classic_gap50   0.996 [0.993, 0.999] (sp 0.9935)  0.991 [0.983, 0.999] (sp 0.9948)  0.959 [0.947, 0.971] (sp 0.9950)  0.902 [0.875, 0.928] (sp 0.9949)
+classic_gap100  0.993 [0.986, 1.000] (sp 0.9926)  0.982 [0.975, 0.989] (sp 0.9949)  0.949 [0.937, 0.962] (sp 0.9943)  0.921 [0.905, 0.938] (sp 0.9953)
+gan_gap50       0.994 [0.991, 0.998] (sp 0.9928)  0.971 [0.960, 0.981] (sp 0.9930)  0.948 [0.925, 0.970] (sp 0.9945)  0.906 [0.881, 0.931] (sp 0.9954)
+gan_gap100      0.988 [0.979, 0.997] (sp 0.9937)  0.987 [0.978, 0.995] (sp 0.9939)  0.940 [0.905, 0.975] (sp 0.9938)  0.907 [0.876, 0.938] (sp 0.9958)
+
+E3 [spesifisitas 0.99] strategi vs baseline, TB sensitivity (mean_diff > 0 = strategi lebih baik; Holm per rasio):
+ratio      treatment  n_pairs  mean_diff  p_value  p_holm
+ orig classic_gap100       10    -0.0008   1.0000  1.0000
+ orig  classic_gap50       10    -0.0008   1.0000  1.0000
+ orig          focal       10    -0.0032   0.5000  1.0000
+ orig     gan_gap100       10    -0.0048   0.2500  1.0000
+ orig      gan_gap50       10    -0.0008   1.0000  1.0000
+ orig    weighted_ce       10     0.0000   1.0000  1.0000
+   10 classic_gap100       10    -0.0079   0.0156  0.0938
+   10  classic_gap50       10    -0.0024   0.5000  0.5000
+   10          focal       10    -0.0079   0.0625  0.3125
+   10     gan_gap100       10    -0.0048   0.2344  0.4688
+   10      gan_gap50       10    -0.0111   0.0625  0.3125
+   10    weighted_ce       10    -0.0087   0.0625  0.3125
+   20 classic_gap100       10    -0.0183   0.0117  0.0703
+   20  classic_gap50       10    -0.0063   0.3828  0.7656
+   20          focal       10    -0.0135   0.1641  0.4922
+   20     gan_gap100       10    -0.0262   0.0938  0.3750
+   20      gan_gap50       10    -0.0206   0.0391  0.1953
+   20    weighted_ce       10    -0.0087   0.3867  0.7656
+   50 classic_gap100       10     0.0087   0.9688  1.0000
+   50  classic_gap50       10     0.0040   1.0000  1.0000
+   50          focal       10    -0.0262   0.0898  0.5391
+   50     gan_gap100       10     0.0008   1.0000  1.0000
+   50      gan_gap50       10     0.0008   0.9375  1.0000
+   50    weighted_ce       10     0.0063   0.8281  1.0000
+
+E3 [spesifisitas 0.995] strategi vs baseline, TB sensitivity (mean_diff > 0 = strategi lebih baik; Holm per rasio):
+ratio      treatment  n_pairs  mean_diff  p_value  p_holm
+ orig classic_gap100       10    -0.0048   0.2812  1.0000
+ orig  classic_gap50       10    -0.0016   1.0000  1.0000
+ orig          focal       10    -0.0048   0.4375  1.0000
+ orig     gan_gap100       10    -0.0095   0.0938  0.5625
+ orig      gan_gap50       10    -0.0032   0.5000  1.0000
+ orig    weighted_ce       10     0.0000   1.0000  1.0000
+   10 classic_gap100       10    -0.0103   0.0391  0.1953
+   10  classic_gap50       10    -0.0008   0.9062  0.9062
+   10          focal       10    -0.0119   0.2188  0.6562
+   10     gan_gap100       10    -0.0056   0.2422  0.6562
+   10      gan_gap50       10    -0.0214   0.0078  0.0469
+   10    weighted_ce       10    -0.0111   0.1250  0.5000
+   20 classic_gap100       10    -0.0206   0.0234  0.1406
+   20  classic_gap50       10    -0.0111   0.1719  0.5469
+   20          focal       10    -0.0135   0.3555  0.5469
+   20     gan_gap100       10    -0.0294   0.1484  0.5469
+   20      gan_gap50       10    -0.0222   0.0645  0.3223
+   20    weighted_ce       10    -0.0159   0.1367  0.5469
+   50 classic_gap100       10     0.0183   0.7422  1.0000
+   50  classic_gap50       10    -0.0016   0.4961  1.0000
+   50          focal       10    -0.0286   0.1289  0.7734
+   50     gan_gap100       10     0.0040   0.6328  1.0000
+   50      gan_gap50       10     0.0032   0.8438  1.0000
+   50    weighted_ce       10     0.0079   0.8633  1.0000
+Tafsir E3: karena semua strategi dibandingkan pada spesifisitas yang sama, selisih sensitivitas di sini
+mencerminkan beda DISKRIMINASI di wilayah spesifisitas tinggi, bukan sekadar pergeseran ambang.
+Ambang dari 760 citra non-TB validasi: spesifisitas 0,99 = <= 7 positif palsu, 0,995 = <= 3.
+
+Catatan tafsir: penyesuaian ambang menaikkan TB recall dengan menukar presisi/spesifisitas; selalu laporkan keduanya. Ambang dipilih dari 63 citra TB validasi, sehingga bisa tidak stabil.

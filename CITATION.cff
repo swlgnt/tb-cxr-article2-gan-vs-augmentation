@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite it as below."
+title: "Limited Added Value of GAN Synthesis Beyond Standard Augmentation for Tuberculosis Detection Under Increasing Class Imbalance: code and results"
+type: software
+version: "1.0.0"
+license: MIT
+authors:
+  - family-names: Swalaganata
+    given-names: Galandaru
+    affiliation: "Doctoral Program of Mathematics and Natural Sciences, Faculty of Science and Technology, Universitas Airlangga"
+  - family-names: Astuti
+    given-names: Suryani Dyah
+    affiliation: "Department of Physics, Faculty of Science and Technology, Universitas Airlangga"
+    email: suryanidyah@fst.unair.ac.id
+  - family-names: Hendradi
+    given-names: Rimuljo
+    affiliation: "Information Systems Department, Faculty of Science and Technology, Universitas Airlangga"
+  - family-names: Kasaba
+    given-names: Ardhiana
+    affiliation: "Department of Radiology, RSUD Haji Provinsi Jawa Timur"
